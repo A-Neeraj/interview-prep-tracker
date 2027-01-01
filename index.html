@@ -2820,514 +2820,6 @@ public:
     ];
 
     // --- State Management ---
-    // --- Extra practice: problems not in Striver's SDE Sheet ---
-    const EXTRA = {
-      1: "Selection Sort|Bubble Sort|Insertion Sort|Merge Sort|Quick Sort|Linear Search|Largest Element|Second Largest Element|Left Rotate Array by One|Left Rotate Array by K Places|Move Zeros to End|Find Missing Number|Union of Two Sorted Arrays|Intersection of Two Sorted Arrays|Leaders in an Array|Rearrange Array Elements by Sign|Print Matrix in Spiral Order|Pascal's Triangle II|Pascal's Triangle III|Longest Subarray with Sum K|Count Subarrays with Given Sum|Reverse a String II|Palindrome Check|Largest Odd Number in a String|Longest Common Prefix|Isomorphic Strings|Rotate String|Valid Anagram|Sort Characters by Frequency|Search X in Sorted Array|Lower Bound|Upper Bound|Search Insert Position|Floor and Ceil in Sorted Array|First and Last Occurrence|Search in Rotated Sorted Array II|Find Minimum in Rotated Sorted Array|Number of Times Array Is Rotated|Square Root of a Number",
-      2: "Find the Smallest Divisor|Koko Eating Bananas|Minimum Days to Make M Bouquets|Find Peak Element|Minimize Max Distance to Gas Station|Split Array Largest Sum|Row with Maximum 1s|Search in 2D Matrix II|Find Peak Element II|Generate Parentheses|Power Set|Subsequence with Sum K Exists|Count Subsequences with Sum K|Subsets I|Combination Sum III|Letter Combinations of a Phone Number|Word Search|Linked List Insertions and Deletions (Head, Tail, Kth, Value)|Doubly Linked List Operations|Segregate Odd and Even Nodes|Sort a Linked List of 0s, 1s and 2s|Add One to a Number as Linked List|Delete the Middle Node of Linked List",
-      3: "Length of Loop in Linked List|Sort Linked List|Delete All Occurrences of a Key in DLL|Remove Duplicates from Sorted DLL|Minimum Bit Flips to Convert Number|Single Number I|Single Number II|Single Number III|Divide Two Integers without Multiplication or Division|XOR of Numbers in a Range|Maximum Points from Cards|Max Consecutive Ones III|Fruit Into Baskets|Longest Substring with At Most K Distinct Characters|Longest Repeating Character Replacement|Minimum Window Substring|Substrings Containing All Three Characters|Binary Subarrays with Sum|Count Nice Subarrays|Stack and Queue using Linked List|Next Greater Element II|Asteroid Collision|Sum of Subarray Minimums|Sum of Subarray Ranges|Remove K Digits|Maximal Rectangle|Lemonade Change|Jump Game I|Shortest Job First|Non-overlapping Intervals|Insert Interval|Valid Parenthesis String|Candy",
-      4: "Balanced Binary Tree|Maximum Path Sum in Binary Tree|Boundary Traversal|Maximum Width of Binary Tree|All Nodes at Distance K|Minimum Time to Burn Binary Tree|Count Nodes in Complete Binary Tree|Search in BST|Floor and Ceil in BST|Insert and Delete in BST|Kth Smallest and Largest in BST|Inorder Successor and Predecessor in BST|Recover BST with Two Nodes Swapped|Heapify|Build Heap|Implement Min and Max Heap|Check if Array Is a Min Heap|Convert Min Heap to Max Heap|Heap Sort|Connected Components|Number of Provinces|Flood Fill|Number of Enclaves|Distance of Nearest Cell Having One|Surrounded Regions|Number of Distinct Islands|Find Eventual Safe States|Course Schedule I|Course Schedule II|Alien Dictionary",
-      5: "Shortest Path in DAG|Shortest Path in Unit Weight Graph|Word Ladder I|Word Ladder II|Print Shortest Path|Shortest Distance in Binary Maze|Path with Minimum Effort|Cheapest Flights within K Stops|Minimum Multiplications to Reach End|Number of Ways to Arrive at Destination|City with Smallest Number of Neighbors|Disjoint Set|Find MST Weight|Operations to Make Network Connected|Accounts Merge|Number of Islands II|Making a Large Island|Most Stones Removed|Bridges in Graph|Articulation Points|Climbing Stairs|Frog Jump|Frog Jump with K Distances|Maximum Sum of Non-adjacent Elements|House Robber|Ninja's Training|Unique Paths II|Minimum Falling Path Sum|Triangle|Cherry Pickup II|Buy and Sell Stock II|Buy and Sell Stock III|Buy and Sell Stock IV|Buy and Sell Stock with Transaction Fee",
-      6: "Count Subsets with Sum K|Count Partitions with Given Difference|Target Sum|Unbounded Knapsack|Print Longest Increasing Subsequence|Largest Divisible Subset|Longest String Chain|Longest Bitonic Subsequence|Number of Longest Increasing Subsequences|Longest Common Substring|Longest Palindromic Subsequence|Minimum Insertions to Make String Palindrome|Minimum Insertions and Deletions to Convert A to B|Shortest Common Supersequence|Distinct Subsequences|Wildcard Matching|Burst Balloons|Palindrome Partitioning II|Longest Word with All Prefixes|Number of Distinct Substrings|Reverse Every Word in a String|Minimum Bracket Reversals to Balance|Count and Say|Shortest Palindrome|Longest Happy Prefix|Print All Primes up to N|Prime Factorisation|Count Primes in Range L to R",
-      8: "Parking Lot|Logging Framework|Traffic Signal System|Vending Machine|Task Management System|PubSub System|ATM Machine|Hotel Management System|Elevator System|Digital Wallet|Ride Booking App|Music Streaming Platform",
-      9: "Big Countries|Profitable Customers in 2021|Employees Earning More Than Their Manager|Swap Consecutive Seats|Find Quiet Students in All Exams"
-    };
-    SPRINTS_DATA.forEach(s => {
-      if (!EXTRA[s.id]) return;
-      const type = s.id === 8 ? 'LLD' : s.id === 9 ? 'SQL' : 'DSA';
-      const find = n => 'https://www.google.com/search?q=' + encodeURIComponent(
-        type === 'DSA' ? 'takeuforward ' + n : type === 'SQL' ? 'leetcode SQL ' + n : n + ' low level design');
-      s.days.push({
-        day: 100 + s.id,
-        title: 'Extra practice (outside the SDE Sheet)',
-        tasks: EXTRA[s.id].split('|').map(n => ({
-          id: 'x' + s.id + '-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-          title: n, type, striverKey: null,
-          links: [{ label: type === 'DSA' ? 'Find TUF solution' : 'Find solution', url: find(n) }]
-        }))
-      });
-    });
-
-    String.raw`@Selection Sort~n²~void f(vector<int>&a){for(int i=0;i<a.size();i++)swap(a[i],*min_element(a.begin()+i,a.end()));}
-@Bubble Sort~n²~void f(vector<int>&a){for(int e=a.size();e>1;e--)for(int i=1;i<e;i++)if(a[i-1]>a[i])swap(a[i-1],a[i]);}
-@Insertion Sort~n²~void f(vector<int>&a){for(int i=1;i<a.size();i++)for(int j=i;j>0&&a[j-1]>a[j];j--)swap(a[j-1],a[j]);}
-@Merge Sort~n log n, O(n) space~void f(vector<int>&a,int l,int r){ // [l,r)
- if(r-l<2)return; int m=(l+r)/2; f(a,l,m); f(a,m,r);
- inplace_merge(a.begin()+l,a.begin()+m,a.begin()+r); // know how to hand-write this merge
-}
-@Quick Sort~n log n average~void f(vector<int>&a,int l,int r){ // [l,r]
- if(l>=r)return; swap(a[l+rand()%(r-l+1)],a[r]); int p=l;
- for(int i=l;i<r;i++)if(a[i]<a[r])swap(a[i],a[p++]);
- swap(a[p],a[r]); f(a,l,p-1); f(a,p+1,r);}
-@Linear Search~n~int f(vector<int>&a,int x){for(int i=0;i<a.size();i++)if(a[i]==x)return i;return -1;}
-@Largest Element~n~int f(vector<int>&a){return *max_element(a.begin(),a.end());}
-@Second Largest Element~n~int f(vector<int>&a){long b=LONG_MIN,s=LONG_MIN;
- for(int x:a){if(x>b){s=b;b=x;}else if(x<b&&x>s)s=x;} return s==LONG_MIN?-1:s;}
-@Left Rotate Array by One~n~void f(vector<int>&a){if(a.size())rotate(a.begin(),a.begin()+1,a.end());}
-@Left Rotate Array by K Places~n~void f(vector<int>&a,int k){if(a.empty())return;k%=a.size();
- reverse(a.begin(),a.begin()+k);reverse(a.begin()+k,a.end());reverse(a.begin(),a.end());}
-@Move Zeros to End~n~void f(vector<int>&a){int p=0;for(int i=0;i<a.size();i++)if(a[i])swap(a[p++],a[i]);}
-@Find Missing Number~n~int f(vector<int>&a){int x=a.size();for(int i=0;i<a.size();i++)x^=i^a[i];return x;} // values 0..n
-@Union of Two Sorted Arrays~n+m~vector<int> f(vector<int>&a,vector<int>&b){vector<int>r;
- set_union(a.begin(),a.end(),b.begin(),b.end(),back_inserter(r));
- r.erase(unique(r.begin(),r.end()),r.end());return r;}
-@Intersection of Two Sorted Arrays~n+m~vector<int> f(vector<int>&a,vector<int>&b){vector<int>r;int i=0,j=0;
- while(i<a.size()&&j<b.size()){if(a[i]<b[j])i++;else if(a[i]>b[j])j++;else{r.push_back(a[i]);i++;j++;}}return r;}
-@Leaders in an Array~n~vector<int> f(vector<int>&a){vector<int>r;int m=INT_MIN;
- for(int i=a.size()-1;i>=0;i--)if(r.empty()||a[i]>m){m=a[i];r.push_back(m);}
- reverse(r.begin(),r.end());return r;}
-@Rearrange Array Elements by Sign~n~vector<int> f(vector<int>&a){vector<int>r(a.size());int p=0,q=1; // equal counts
- for(int x:a){int&i=x>0?p:q;r[i]=x;i+=2;}return r;}
-@Print Matrix in Spiral Order~n·m~vector<int> f(vector<vector<int>>&g){vector<int>r;int t=0,b=g.size()-1,l=0,h=g[0].size()-1;
- while(t<=b&&l<=h){for(int j=l;j<=h;j++)r.push_back(g[t][j]);t++;
-  for(int i=t;i<=b;i++)r.push_back(g[i][h]);h--;
-  if(t<=b){for(int j=h;j>=l;j--)r.push_back(g[b][j]);b--;}
-  if(l<=h){for(int i=b;i>=t;i--)r.push_back(g[i][l]);l++;}}return r;}
-@Pascal's Triangle II~row, 0-indexed: O(r)~vector<long long> f(int r){vector<long long>v{1};
- for(int i=1;i<=r;i++)v.push_back(v.back()*(r-i+1)/i);return v;}
-@Pascal's Triangle III~first n rows: O(n²)~vector<vector<int>> f(int n){vector<vector<int>>t;
- for(int i=0;i<n;i++){t.emplace_back(i+1,1);for(int j=1;j<i;j++)t[i][j]=t[i-1][j-1]+t[i-1][j];}return t;}
-@Longest Subarray with Sum K~n~int f(vector<int>&a,long long k){unordered_map<long long,int>m{{0,-1}};long long s=0;int best=0;
- for(int i=0;i<a.size();i++){s+=a[i];if(m.count(s-k))best=max(best,i-m[s-k]);m.emplace(s,i);}return best;}
-@Count Subarrays with Given Sum~n~int f(vector<int>&a,int k){unordered_map<long long,int>m{{0,1}};long long s=0;int c=0;
- for(int x:a){s+=x;if(m.count(s-k))c+=m[s-k];m[s]++;}return c;}
-@Reverse a String II~n~string f(string s,int k){for(int i=0;i<s.size();i+=2*k)reverse(s.begin()+i,s.begin()+min<int>(i+k,s.size()));return s;}
-@Palindrome Check~n~bool f(const string&s){return equal(s.begin(),s.begin()+s.size()/2,s.rbegin());}
-@Largest Odd Number in a String~n~string f(string s){while(s.size()&&(s.back()-'0')%2==0)s.pop_back();return s;}
-@Longest Common Prefix~total length, plus sort~string f(vector<string>v){sort(v.begin(),v.end());int i=0;
- while(i<v[0].size()&&v[0][i]==v.back()[i])i++;return v[0].substr(0,i);}
-@Isomorphic Strings~n~bool f(string s,string t){if(s.size()!=t.size())return false;int a[256]={},b[256]={};
- for(int i=0;i<s.size();i++){unsigned char x=s[i],y=t[i];if(a[x]!=b[y])return false;a[x]=b[y]=i+1;}return true;}
-@Rotate String~n² worst case~bool f(string s,string g){return s.size()==g.size()&&(s+s).find(g)!=string::npos;}
-@Valid Anagram~n log n~bool f(string s,string t){sort(s.begin(),s.end());sort(t.begin(),t.end());return s==t;}
-@Sort Characters by Frequency~n~string f(string s){unordered_map<char,int>m;for(char c:s)m[c]++;
- vector<pair<int,char>>v;for(auto&p:m)v.push_back({p.second,p.first});sort(v.rbegin(),v.rend());
- string r;for(auto&p:v)r.append(p.first,p.second);return r;}
-@Search X in Sorted Array~log n~int f(vector<int>&a,int x){auto i=lower_bound(a.begin(),a.end(),x);return i!=a.end()&&*i==x?i-a.begin():-1;}
-@Lower Bound~log n~int f(vector<int>&a,int x){int l=0,h=a.size();while(l<h){int m=(l+h)/2;if(a[m]<x)l=m+1;else h=m;}return l;}
-@Upper Bound~log n~int f(vector<int>&a,int x){int l=0,h=a.size();while(l<h){int m=(l+h)/2;if(a[m]<=x)l=m+1;else h=m;}return l;}
-@Search Insert Position~log n~int f(vector<int>&a,int x){return lower_bound(a.begin(),a.end(),x)-a.begin();}
-@Floor and Ceil in Sorted Array~log n~pair<int,int> f(vector<int>&a,int x){auto u=upper_bound(a.begin(),a.end(),x),l=lower_bound(a.begin(),a.end(),x);
- return {u==a.begin()?-1:*prev(u),l==a.end()?-1:*l};} // {floor, ceil}
-@First and Last Occurrence~log n~pair<int,int> f(vector<int>&a,int x){auto r=equal_range(a.begin(),a.end(),x);
- if(r.first==r.second)return {-1,-1};return {r.first-a.begin(),r.second-a.begin()-1};}
-@Search in Rotated Sorted Array II~log n average, n worst~bool f(vector<int>&a,int x){int l=0,h=a.size()-1;
- while(l<=h){int m=(l+h)/2;if(a[m]==x)return true;
-  if(a[l]==a[m]&&a[m]==a[h]){l++;h--;}
-  else if(a[l]<=a[m]){if(a[l]<=x&&x<a[m])h=m-1;else l=m+1;}
-  else{if(a[m]<x&&x<=a[h])l=m+1;else h=m-1;}}return false;}
-@Find Minimum in Rotated Sorted Array~log n, distinct values~int f(vector<int>&a){int l=0,h=a.size()-1;while(l<h){int m=(l+h)/2;if(a[m]>a[h])l=m+1;else h=m;}return a[l];}
-@Number of Times Array Is Rotated~log n, distinct values~int f(vector<int>&a){int l=0,h=a.size()-1;while(l<h){int m=(l+h)/2;if(a[m]>a[h])l=m+1;else h=m;}return l;}
-@Square Root of a Number~log n, floor~int f(int n){long l=0,h=n;while(l<h){long m=(l+h+1)/2;if(m<=n/m)l=m;else h=m-1;}return l;}
-@Find the Smallest Divisor~n log max~int f(vector<int>&a,int t){int l=1,h=*max_element(a.begin(),a.end());
- while(l<h){int m=(l+h)/2;long s=0;for(int x:a)s+=(x+m-1L)/m;if(s<=t)h=m;else l=m+1;}return l;}
-@Koko Eating Bananas~n log max~int f(vector<int>&a,int H){int l=1,h=*max_element(a.begin(),a.end());
- while(l<h){int m=(l+h)/2;long s=0;for(int x:a)s+=(x+m-1L)/m;if(s<=H)h=m;else l=m+1;}return l;}
-@Minimum Days to Make M Bouquets~n log max~int f(vector<int>&a,int m,int k){if(1L*m*k>a.size())return -1;
- int l=1,h=*max_element(a.begin(),a.end());while(l<h){int d=(l+h)/2,run=0,c=0;
- for(int x:a){run=x<=d?run+1:0;if(run==k){c++;run=0;}}if(c>=m)h=d;else l=d+1;}return l;}
-@Find Peak Element~log n~int f(vector<int>&a){int l=0,h=a.size()-1;while(l<h){int m=(l+h)/2;if(a[m]<a[m+1])l=m+1;else h=m;}return l;}
-@Minimize Max Distance to Gas Station~n log(range/1e-6)~double f(vector<int>&a,int k){double l=0,h=a.back()-a[0];
- while(h-l>1e-6){double m=(l+h)/2;long c=0;for(int i=1;i<a.size();i++)c+=ceil((a[i]-a[i-1])/m)-1;if(c>k)l=m;else h=m;}return h;}
-@Split Array Largest Sum~n log sum~int f(vector<int>&a,int k){long l=*max_element(a.begin(),a.end()),h=accumulate(a.begin(),a.end(),0L);
- while(l<h){long m=(l+h)/2,s=0;int p=1;for(int x:a){if(s+x>m){p++;s=0;}s+=x;}if(p<=k)h=m;else l=m+1;}return l;}
-@Row with Maximum 1s~rows log cols, sorted rows~int f(vector<vector<int>>&g){int best=-1,c=0;
- for(int i=0;i<g.size();i++){int k=g[i].end()-lower_bound(g[i].begin(),g[i].end(),1);if(k>c){c=k;best=i;}}return best;}
-@Search in 2D Matrix II~n+m~bool f(vector<vector<int>>&g,int x){int i=0,j=g[0].size()-1;
- while(i<g.size()&&j>=0){if(g[i][j]==x)return true;if(g[i][j]>x)j--;else i++;}return false;}
-@Find Peak Element II~rows log cols~vector<int> f(vector<vector<int>>&g){int l=0,h=g[0].size()-1;
- while(l<=h){int m=(l+h)/2,r=0;for(int i=1;i<g.size();i++)if(g[i][m]>g[r][m])r=i;
- if(m>0&&g[r][m-1]>g[r][m])h=m-1;else if(m+1<g[0].size()&&g[r][m+1]>g[r][m])l=m+1;else return {r,m};}return {-1,-1};}
-@Generate Parentheses~Catalan(n)·n~void f(int o,int c,string s,vector<string>&r){ // call f(n,n,"",r)
- if(!o&&!c){r.push_back(s);return;}if(o)f(o-1,c,s+'(',r);if(c>o)f(o,c-1,s+')',r);}
-@Power Set~n·2ⁿ~vector<vector<int>> f(vector<int>&a){vector<vector<int>>r{{}};
- for(int x:a)for(int i=0,n=r.size();i<n;i++){auto v=r[i];v.push_back(x);r.push_back(v);}return r;}
-@Subsequence with Sum K Exists~n·k, non-negative values~bool f(vector<int>&a,int k){vector<bool>d(k+1);d[0]=1;
- for(int x:a)for(int s=k;s>=x;s--)if(d[s-x])d[s]=1;return d[k];}
-@Count Subsequences with Sum K~n·k, non-negative values~long long f(vector<int>&a,int k){vector<long long>d(k+1);d[0]=1;
- for(int x:a)for(int s=k;s>=x;s--)d[s]+=d[s-x];return d[k];}
-@Subsets I~2ⁿ log 2ⁿ, sorted subset sums~vector<int> f(vector<int>&a){vector<int>r{0};
- for(int x:a)for(int i=0,n=r.size();i<n;i++)r.push_back(r[i]+x);sort(r.begin(),r.end());return r;}
-@Combination Sum III~C(9,k)~void f(int d,int k,int n,vector<int>&c,vector<vector<int>>&r){ // start d=1
- if(!k){if(!n)r.push_back(c);return;}for(int i=d;i<=9&&i<=n;i++){c.push_back(i);f(i+1,k-1,n-i,c,r);c.pop_back();}}
-@Letter Combinations of a Phone Number~4ⁿ·n~vector<string> f(string d){if(d.empty())return {};
- string k[]={"","","abc","def","ghi","jkl","mno","pqrs","tuv","wxyz"};vector<string>r{""};
- for(char c:d){vector<string>t;for(auto&p:r)for(char x:k[c-'0'])t.push_back(p+x);r=t;}return r;}
-@Word Search~cells·3^len~bool dfs(vector<vector<char>>&g,const string&w,int i,int j,int k){
- if(k==w.size())return true;if(i<0||j<0||i>=g.size()||j>=g[0].size()||g[i][j]!=w[k])return false;
- char c=g[i][j];g[i][j]='#';bool ok=dfs(g,w,i+1,j,k+1)||dfs(g,w,i-1,j,k+1)||dfs(g,w,i,j+1,k+1)||dfs(g,w,i,j-1,k+1);
- g[i][j]=c;return ok;}
-bool f(vector<vector<char>>&g,string w){for(int i=0;i<g.size();i++)for(int j=0;j<g[0].size();j++)if(dfs(g,w,i,j,0))return true;return false;}
-@Linked List Insertions and Deletions (Head, Tail, Kth, Value)~O(n)~// pos is 0-based; head = 0, tail = length
-ListNode* insertAt(ListNode*h,int pos,int v){ListNode d(0,h),*p=&d;while(pos--&&p->next)p=p->next;p->next=new ListNode(v,p->next);return d.next;}
-ListNode* removeAt(ListNode*h,int pos){ListNode d(0,h),*p=&d;while(pos--&&p->next)p=p->next;if(auto q=p->next){p->next=q->next;delete q;}return d.next;}
-ListNode* removeValue(ListNode*h,int v){ListNode d(0,h),*p=&d;while(p->next&&p->next->val!=v)p=p->next;if(auto q=p->next){p->next=q->next;delete q;}return d.next;}
-@Doubly Linked List Operations~O(n)~// Node{int val; Node *prev,*next;}
-Node* insertHead(Node*h,int v){Node*n=new Node{v,nullptr,h};if(h)h->prev=n;return n;}
-Node* insertAfter(Node*p,int v){Node*n=new Node{v,p,p->next};if(p->next)p->next->prev=n;p->next=n;return n;}
-Node* erase(Node*h,Node*x){if(x->prev)x->prev->next=x->next;else h=x->next;if(x->next)x->next->prev=x->prev;delete x;return h;}
-@Segregate Odd and Even Nodes~n, by position~ListNode* f(ListNode*h){if(!h)return h;ListNode*o=h,*e=h->next,*eh=e;
- while(e&&e->next){o=o->next=e->next;e=e->next=o->next;}o->next=eh;return h;}
-@Sort a Linked List of 0s, 1s and 2s~n~ListNode* f(ListNode*h){int c[3]={};for(auto p=h;p;p=p->next)c[p->val]++;
- int v=0;for(auto p=h;p;p=p->next){while(!c[v])v++;p->val=v;c[v]--;}return h;}
-@Add One to a Number as Linked List~n~int go(ListNode*p){if(!p)return 1;int s=p->val+go(p->next);p->val=s%10;return s/10;}
-ListNode* f(ListNode*h){return go(h)?new ListNode(1,h):h;}
-@Delete the Middle Node of Linked List~n~ListNode* f(ListNode*h){if(!h||!h->next)return nullptr;auto s=h,q=h->next->next;
- while(q&&q->next){s=s->next;q=q->next->next;}auto m=s->next;s->next=m->next;delete m;return h;}
-@Length of Loop in Linked List~n~int f(ListNode*h){auto s=h,q=h;while(q&&q->next){s=s->next;q=q->next->next;
- if(s==q){int c=1;for(q=q->next;q!=s;q=q->next)c++;return c;}}return 0;}
-@Sort Linked List~n log n~ListNode* f(ListNode*h){if(!h||!h->next)return h;auto s=h,q=h->next;
- while(q&&q->next){s=s->next;q=q->next->next;}auto r=s->next;s->next=nullptr;auto a=f(h),b=f(r);
- ListNode d(0),*t=&d;while(a&&b){auto&m=a->val<=b->val?a:b;t=t->next=m;m=m->next;}t->next=a?a:b;return d.next;}
-@Delete All Occurrences of a Key in DLL~n~Node* f(Node*h,int k){for(auto p=h;p;){auto q=p->next;if(p->val==k){
- if(p->prev)p->prev->next=q;else h=q;if(q)q->prev=p->prev;delete p;}p=q;}return h;}
-@Remove Duplicates from Sorted DLL~n~Node* f(Node*h){for(auto p=h;p;p=p->next)while(p->next&&p->next->val==p->val){
- auto q=p->next;p->next=q->next;if(q->next)q->next->prev=p;delete q;}return h;}
-@Minimum Bit Flips to Convert Number~O(1)~int f(int a,int b){return __builtin_popcount(a^b);}
-@Single Number I~n~int f(vector<int>&a){int x=0;for(int v:a)x^=v;return x;}
-@Single Number II~n, others appear thrice~int f(vector<int>&a){int o=0,t=0;for(int v:a){o=(o^v)&~t;t=(t^v)&~o;}return o;}
-@Single Number III~n~vector<int> f(vector<int>&a){unsigned x=0;for(int v:a)x^=v;unsigned b=x&-x;int p=0,q=0;
- for(int v:a)if(v&b)p^=v;else q^=v;return {p,q};}
-@Divide Two Integers without Multiplication or Division~O(32)~int f(int a,int b){if(a==INT_MIN&&b==-1)return INT_MAX;
- long x=labs((long)a),y=labs((long)b),q=0;for(int i=31;i>=0;i--)if((x>>i)>=y){x-=y<<i;q+=1L<<i;}return (a<0)^(b<0)?-q:q;}
-@XOR of Numbers in a Range~O(1), 0 <= l <= r~int up(int n){int r[]={n,1,n+1,0};return r[n%4];}
-int f(int l,int r){return up(r)^(l?up(l-1):0);}
-@Maximum Points from Cards~k~int f(vector<int>&a,int k){int s=accumulate(a.begin(),a.begin()+k,0),best=s,n=a.size();
- for(int i=1;i<=k;i++){s+=a[n-i]-a[k-i];best=max(best,s);}return best;}
-@Max Consecutive Ones III~n~int f(vector<int>&a,int k){int l=0;for(int x:a){k-=!x;if(k<0)k+=!a[l++];}return a.size()-l;}
-@Fruit Into Baskets~n~int f(vector<int>&a){unordered_map<int,int>m;int l=0;for(int x:a){m[x]++;
- if(m.size()>2){if(!--m[a[l]])m.erase(a[l]);l++;}}return a.size()-l;}
-@Longest Substring with At Most K Distinct Characters~n~int f(string s,int k){unordered_map<char,int>m;int l=0,best=0;
- for(int r=0;r<s.size();r++){m[s[r]]++;while(m.size()>k){if(!--m[s[l]])m.erase(s[l]);l++;}best=max(best,r-l+1);}return best;}
-@Longest Repeating Character Replacement~n, uppercase letters~int f(string s,int k){int c[26]={},l=0,top=0;
- for(int r=0;r<s.size();r++){top=max(top,++c[s[r]-'A']);if(r-l+1-top>k)c[s[l++]-'A']--;}return s.size()-l;}
-@Minimum Window Substring~n+m~string f(string s,string t){int c[256]={},need=t.size(),l=0,at=0,len=INT_MAX;
- for(unsigned char x:t)c[x]++;for(int r=0;r<s.size();r++){if(c[(unsigned char)s[r]]-->0)need--;
- while(!need){if(r-l+1<len){len=r-l+1;at=l;}if(++c[(unsigned char)s[l++]]>0)need++;}}return len==INT_MAX?"":s.substr(at,len);}
-@Substrings Containing All Three Characters~n, only a b c~int f(string s){int p[3]={-1,-1,-1},c=0;
- for(int i=0;i<s.size();i++){p[s[i]-'a']=i;c+=1+min({p[0],p[1],p[2]});}return c;}
-@Binary Subarrays with Sum~n~int f(vector<int>&a,int g){unordered_map<int,int>m{{0,1}};int s=0,c=0;
- for(int x:a){s+=x;if(m.count(s-g))c+=m[s-g];m[s]++;}return c;}
-@Count Nice Subarrays~n~int f(vector<int>&a,int k){vector<int>m(a.size()+1);m[0]=1;int s=0,c=0;
- for(int x:a){s+=x&1;if(s>=k)c+=m[s-k];m[s]++;}return c;}
-@Stack and Queue using Linked List~O(1) per operation~// pop and top need a non-empty container
-struct Stack{ListNode*h=nullptr;void push(int v){h=new ListNode(v,h);}int top(){return h->val;}void pop(){auto p=h;h=h->next;delete p;}};
-struct Queue{ListNode*h=nullptr,*t=nullptr;void push(int v){auto n=new ListNode(v);if(h)t->next=n;else h=n;t=n;}
- int front(){return h->val;}void pop(){auto p=h;h=h->next;delete p;}};
-@Next Greater Element II~n~vector<int> f(vector<int>&a){int n=a.size();vector<int>r(n,-1),s;
- for(int i=0;i<2*n;i++){while(s.size()&&a[s.back()]<a[i%n]){r[s.back()]=a[i%n];s.pop_back();}if(i<n)s.push_back(i);}return r;}
-@Asteroid Collision~n~vector<int> f(vector<int>&a){vector<int>s;for(int x:a){bool live=true;
- while(live&&x<0&&s.size()&&s.back()>0){live=s.back()<-x;if(s.back()<=-x)s.pop_back();}if(live)s.push_back(x);}return s;}
-@Sum of Subarray Minimums~n, mod 1e9+7~int f(vector<int>&a){int n=a.size();long r=0;vector<int>s;
- for(int i=0;i<=n;i++){while(s.size()&&(i==n||a[s.back()]>=a[i])){int j=s.back();s.pop_back();int l=s.size()?s.back():-1;
- r=(r+(long)a[j]*(j-l)%1000000007*(i-j))%1000000007;}s.push_back(i);}return (r+1000000007)%1000000007;}
-@Sum of Subarray Ranges~n², simple version~long long f(vector<int>&a){long long r=0;for(int i=0;i<a.size();i++){int lo=a[i],hi=a[i];
- for(int j=i;j<a.size();j++){lo=min(lo,a[j]);hi=max(hi,a[j]);r+=(long long)hi-lo;}}return r;}
-@Remove K Digits~n~string f(string s,int k){string r;for(char c:s){while(k&&r.size()&&r.back()>c){r.pop_back();k--;}
- if(r.size()||c!='0')r+=c;}while(k--&&r.size())r.pop_back();return r.empty()?"0":r;}
-@Maximal Rectangle~rows·cols~int f(vector<vector<char>>&g){if(g.empty())return 0;int w=g[0].size(),best=0;vector<int>h(w+1);
- for(auto&row:g){vector<int>s;for(int j=0;j<=w;j++){if(j<w)h[j]=row[j]=='1'?h[j]+1:0;
- while(s.size()&&h[s.back()]>=h[j]){int t=h[s.back()];s.pop_back();best=max(best,t*(j-(s.size()?s.back()+1:0)));}s.push_back(j);}}return best;}
-@Lemonade Change~n~bool f(vector<int>&b){int a=0,t=0;for(int x:b){if(x==5)a++;else if(x==10){a--;t++;}
- else if(t){t--;a--;}else a-=3;if(a<0)return false;}return true;}
-@Jump Game I~n~bool f(vector<int>&a){int far=0;for(int i=0;i<a.size();i++){if(i>far)return false;far=max(far,i+a[i]);}return true;}
-@Shortest Job First~n log n, all arrive at 0, average waiting time~double f(vector<int>&a){sort(a.begin(),a.end());long t=0,w=0;
- for(int x:a){w+=t;t+=x;}return a.empty()?0:(double)w/a.size();}
-@Non-overlapping Intervals~n log n, minimum removals~int f(vector<vector<int>>&v){sort(v.begin(),v.end(),[](auto&a,auto&b){return a[1]<b[1];});
- int end=INT_MIN,c=0;for(auto&x:v)if(x[0]>=end)end=x[1];else c++;return c;}
-@Insert Interval~n, sorted non-overlapping input~vector<vector<int>> f(vector<vector<int>>&v,vector<int>x){vector<vector<int>>r;int i=0,n=v.size();
- while(i<n&&v[i][1]<x[0])r.push_back(v[i++]);while(i<n&&v[i][0]<=x[1]){x={min(x[0],v[i][0]),max(x[1],v[i][1])};i++;}
- r.push_back(x);while(i<n)r.push_back(v[i++]);return r;}
-@Valid Parenthesis String~n~bool f(string s){int lo=0,hi=0;for(char c:s){lo+=c=='('?1:-1;hi+=c==')'?-1:1;
- if(hi<0)return false;lo=max(lo,0);}return lo==0;}
-@Candy~n~int f(vector<int>&a){vector<int>c(a.size(),1);for(int i=1;i<a.size();i++)if(a[i]>a[i-1])c[i]=c[i-1]+1;
- for(int i=(int)a.size()-2;i>=0;i--)if(a[i]>a[i+1])c[i]=max(c[i],c[i+1]+1);return accumulate(c.begin(),c.end(),0);}
-@Balanced Binary Tree~n~int h(TreeNode*r){if(!r)return 0;int a=h(r->left),b=h(r->right);return a<0||b<0||abs(a-b)>1?-1:1+max(a,b);}
-bool f(TreeNode*r){return h(r)>=0;}
-@Maximum Path Sum in Binary Tree~n~int go(TreeNode*r,int&b){if(!r)return 0;int x=max(0,go(r->left,b)),y=max(0,go(r->right,b));b=max(b,x+y+r->val);return r->val+max(x,y);}
-int f(TreeNode*r){int b=INT_MIN;go(r,b);return b;}
-@Boundary Traversal~n~bool leaf(TreeNode*p){return !p->left&&!p->right;}
-void leaves(TreeNode*p,vector<int>&v){if(!p)return;if(leaf(p))v.push_back(p->val);leaves(p->left,v);leaves(p->right,v);}
-vector<int> f(TreeNode*r){if(!r)return {};if(leaf(r))return {r->val};vector<int>v{r->val},s;
- for(auto p=r->left;p&&!leaf(p);p=p->left?p->left:p->right)v.push_back(p->val);leaves(r,v);
- for(auto p=r->right;p&&!leaf(p);p=p->right?p->right:p->left)s.push_back(p->val);v.insert(v.end(),s.rbegin(),s.rend());return v;}
-@Maximum Width of Binary Tree~n~int f(TreeNode*r){if(!r)return 0;queue<pair<TreeNode*,unsigned long long>>q;q.push({r,0});unsigned long long best=0;
- while(q.size()){int n=q.size();auto first=q.front().second,last=first;while(n--){auto [p,i]=q.front();q.pop();i-=first;last=i;
- if(p->left)q.push({p->left,2*i});if(p->right)q.push({p->right,2*i+1});}best=max(best,last+1);}return best;}
-@All Nodes at Distance K~n~void link(TreeNode*p,unordered_map<TreeNode*,vector<TreeNode*>>&g){for(auto c:{p->left,p->right})if(c){g[p].push_back(c);g[c].push_back(p);link(c,g);}}
-vector<int> f(TreeNode*r,TreeNode*t,int k){unordered_map<TreeNode*,vector<TreeNode*>>g;link(r,g);vector<TreeNode*>q{t};unordered_set<TreeNode*>seen{t};
- while(k--){vector<TreeNode*>nx;for(auto p:q)for(auto c:g[p])if(seen.insert(c).second)nx.push_back(c);q=nx;}vector<int>v;for(auto p:q)v.push_back(p->val);return v;}
-@Minimum Time to Burn Binary Tree~n~int best=0;pair<int,int> go(TreeNode*p,int s){ // {height, distance to start or -1}
- if(!p)return {0,-1};auto [a,x]=go(p->left,s);auto [b,y]=go(p->right,s);int d=-1;
- if(p->val==s){d=0;best=max(best,max(a,b));}else if(x>=0){d=x+1;best=max(best,d+b);}else if(y>=0){d=y+1;best=max(best,d+a);}return {1+max(a,b),d};}
-int f(TreeNode*r,int start){best=0;go(r,start);return best;}
-@Count Nodes in Complete Binary Tree~log² n~int f(TreeNode*r){if(!r)return 0;int a=0,b=0;for(auto p=r;p;p=p->left)a++;for(auto p=r;p;p=p->right)b++;
- return a==b?(1<<a)-1:1+f(r->left)+f(r->right);}
-@Search in BST~h~TreeNode* f(TreeNode*r,int x){while(r&&r->val!=x)r=x<r->val?r->left:r->right;return r;}
-@Floor and Ceil in BST~h~pair<int,int> f(TreeNode*r,int x){int lo=-1,hi=-1;while(r){if(r->val==x)return {x,x};if(r->val<x){lo=r->val;r=r->right;}else{hi=r->val;r=r->left;}}return {lo,hi};}
-@Insert and Delete in BST~h~TreeNode* ins(TreeNode*r,int x){if(!r)return new TreeNode(x);if(x<r->val)r->left=ins(r->left,x);else r->right=ins(r->right,x);return r;}
-TreeNode* del(TreeNode*r,int x){if(!r)return r;if(x<r->val)r->left=del(r->left,x);else if(x>r->val)r->right=del(r->right,x);
- else if(!r->left||!r->right){auto c=r->left?r->left:r->right;delete r;return c;}
- else{auto s=r->right;while(s->left)s=s->left;r->val=s->val;r->right=del(r->right,s->val);}return r;}
-@Kth Smallest and Largest in BST~n~void in(TreeNode*p,vector<int>&v){if(!p)return;in(p->left,v);v.push_back(p->val);in(p->right,v);}
-pair<int,int> f(TreeNode*r,int k){vector<int>v;in(r,v);return {v[k-1],v[v.size()-k]};}
-@Inorder Successor and Predecessor in BST~h~pair<int,int> f(TreeNode*r,int x){int pre=-1,suc=-1;
- for(auto p=r;p;)if(p->val<x){pre=p->val;p=p->right;}else p=p->left;for(auto p=r;p;)if(p->val>x){suc=p->val;p=p->left;}else p=p->right;return {pre,suc};}
-@Recover BST with Two Nodes Swapped~n~TreeNode*a=0,*b=0,*prv=0;void in(TreeNode*p){if(!p)return;in(p->left);if(prv&&prv->val>p->val){if(!a)a=prv;b=p;}prv=p;in(p->right);}
-void f(TreeNode*r){a=b=prv=0;in(r);if(a)swap(a->val,b->val);}
-@Heapify~log n, max heap~void f(vector<int>&a,int n,int i){while(2*i+1<n){int c=2*i+1;if(c+1<n&&a[c+1]>a[c])c++;if(a[i]>=a[c])break;swap(a[i],a[c]);i=c;}}
-@Build Heap~n~void f(vector<int>&a){make_heap(a.begin(),a.end()); /* by hand: sift down from n/2-1 to 0 */}
-@Implement Min and Max Heap~log n per operation~template<class C> struct Heap{vector<int>a;C before;
- void push(int x){a.push_back(x);for(int i=a.size()-1;i&&before(a[i],a[(i-1)/2]);i=(i-1)/2)swap(a[i],a[(i-1)/2]);}
- void pop(){a[0]=a.back();a.pop_back();for(int i=0,n=a.size();2*i+1<n;){int c=2*i+1;if(c+1<n&&before(a[c+1],a[c]))c++;if(!before(a[c],a[i]))break;swap(a[i],a[c]);i=c;}}
- int top(){return a[0];}}; // Heap<less<int>> is min, Heap<greater<int>> is max
-@Check if Array Is a Min Heap~n~bool f(vector<int>&a){return is_heap(a.begin(),a.end(),greater<int>());}
-@Convert Min Heap to Max Heap~n~void f(vector<int>&a){make_heap(a.begin(),a.end());}
-@Heap Sort~n log n~void f(vector<int>&a){make_heap(a.begin(),a.end());sort_heap(a.begin(),a.end());}
-@Connected Components~V+E~int f(int n,vector<vector<int>>&edges){vector<int>p(n);iota(p.begin(),p.end(),0);
- auto find=[&](int x){while(p[x]!=x)x=p[x]=p[p[x]];return x;};for(auto&e:edges){int a=find(e[0]),b=find(e[1]);if(a!=b){p[a]=b;n--;}}return n;}
-@Number of Provinces~n²~void dfs(vector<vector<int>>&g,vector<int>&s,int u){s[u]=1;for(int v=0;v<g.size();v++)if(g[u][v]&&!s[v])dfs(g,s,v);}
-int f(vector<vector<int>>&g){vector<int>s(g.size());int c=0;for(int i=0;i<g.size();i++)if(!s[i]){c++;dfs(g,s,i);}return c;}
-@Flood Fill~cells~void go(vector<vector<int>>&g,int i,int j,int o,int c){if(i<0||j<0||i>=g.size()||j>=g[0].size()||g[i][j]!=o)return;g[i][j]=c;
- go(g,i+1,j,o,c);go(g,i-1,j,o,c);go(g,i,j+1,o,c);go(g,i,j-1,o,c);}
-void f(vector<vector<int>>&g,int r,int c,int color){if(g[r][c]!=color)go(g,r,c,g[r][c],color);}
-@Number of Enclaves~cells~void sink(vector<vector<int>>&g,int i,int j){if(i<0||j<0||i>=g.size()||j>=g[0].size()||!g[i][j])return;g[i][j]=0;
- sink(g,i+1,j);sink(g,i-1,j);sink(g,i,j+1);sink(g,i,j-1);}
-int f(vector<vector<int>>g){int n=g.size(),m=g[0].size(),c=0;for(int i=0;i<n;i++)for(int j=0;j<m;j++)if(!i||!j||i==n-1||j==m-1)sink(g,i,j);
- for(auto&r:g)for(int x:r)c+=x;return c;}
-@Distance of Nearest Cell Having One~cells, multi-source BFS~vector<vector<int>> f(vector<vector<int>>&g){int n=g.size(),m=g[0].size();vector<vector<int>>d(n,vector<int>(m,-1));
- queue<pair<int,int>>q;for(int i=0;i<n;i++)for(int j=0;j<m;j++)if(g[i][j]){d[i][j]=0;q.push({i,j});}
- int s[]={1,0,-1,0,1};while(q.size()){auto [i,j]=q.front();q.pop();for(int k=0;k<4;k++){int x=i+s[k],y=j+s[k+1];
- if(x>=0&&y>=0&&x<n&&y<m&&d[x][y]<0){d[x][y]=d[i][j]+1;q.push({x,y});}}}return d;}
-@Surrounded Regions~cells~void mark(vector<vector<char>>&g,int i,int j){if(i<0||j<0||i>=g.size()||j>=g[0].size()||g[i][j]!='O')return;g[i][j]='#';
- mark(g,i+1,j);mark(g,i-1,j);mark(g,i,j+1);mark(g,i,j-1);}
-void f(vector<vector<char>>&g){int n=g.size(),m=g[0].size();for(int i=0;i<n;i++)for(int j=0;j<m;j++)if(!i||!j||i==n-1||j==m-1)mark(g,i,j);
- for(auto&r:g)for(char&c:r)c=c=='#'?'O':'X';}
-@Number of Distinct Islands~cells log cells~void go(vector<vector<int>>&g,int i,int j,int a,int b,vector<pair<int,int>>&s){if(i<0||j<0||i>=g.size()||j>=g[0].size()||!g[i][j])return;
- g[i][j]=0;s.push_back({i-a,j-b});go(g,i+1,j,a,b,s);go(g,i-1,j,a,b,s);go(g,i,j+1,a,b,s);go(g,i,j-1,a,b,s);}
-int f(vector<vector<int>>g){set<vector<pair<int,int>>>all;for(int i=0;i<g.size();i++)for(int j=0;j<g[0].size();j++)if(g[i][j]){vector<pair<int,int>>s;go(g,i,j,i,j,s);all.insert(s);}return all.size();}
-@Find Eventual Safe States~V+E~bool ok(vector<vector<int>>&g,vector<int>&s,int u){if(s[u])return s[u]==2;s[u]=1;for(int v:g[u])if(!ok(g,s,v))return false;s[u]=2;return true;}
-vector<int> f(vector<vector<int>>&g){vector<int>s(g.size()),r;for(int i=0;i<g.size();i++)if(ok(g,s,i))r.push_back(i);return r;}
-@Course Schedule I~V+E~bool f(int n,vector<vector<int>>&p){vector<vector<int>>g(n);vector<int>d(n),q;for(auto&e:p){g[e[1]].push_back(e[0]);d[e[0]]++;}
- for(int i=0;i<n;i++)if(!d[i])q.push_back(i);for(int i=0;i<q.size();i++)for(int v:g[q[i]])if(!--d[v])q.push_back(v);return q.size()==n;}
-@Course Schedule II~V+E~vector<int> f(int n,vector<vector<int>>&p){vector<vector<int>>g(n);vector<int>d(n),q;for(auto&e:p){g[e[1]].push_back(e[0]);d[e[0]]++;}
- for(int i=0;i<n;i++)if(!d[i])q.push_back(i);for(int i=0;i<q.size();i++)for(int v:g[q[i]])if(!--d[v])q.push_back(v);if(q.size()<n)q.clear();return q;}
-@Alien Dictionary~total characters, lowercase, returns "" if invalid~string f(vector<string>&w){map<char,set<char>>g;map<char,int>d;for(auto&s:w)for(char c:s)d[c];
- for(int i=1;i<w.size();i++){auto&a=w[i-1],&b=w[i];int j=0;while(j<a.size()&&j<b.size()&&a[j]==b[j])j++;
- if(j<a.size()&&j<b.size()){if(g[a[j]].insert(b[j]).second)d[b[j]]++;}else if(a.size()>b.size())return "";}
- string q;for(auto&[c,n]:d)if(!n)q+=c;for(int i=0;i<q.size();i++)for(char v:g[q[i]])if(!--d[v])q+=v;return q.size()==d.size()?q:"";}
-@Shortest Path in DAG~V+E, adj {to,weight}~void top(vector<vector<pair<int,int>>>&g,int u,vector<int>&s,vector<int>&o){s[u]=1;for(auto&[v,w]:g[u])if(!s[v])top(g,v,s,o);o.push_back(u);}
-vector<int> f(vector<vector<pair<int,int>>>&g,int src){int n=g.size();vector<int>s(n),o,d(n,INT_MAX);for(int i=0;i<n;i++)if(!s[i])top(g,i,s,o);d[src]=0;
- for(int i=n-1;i>=0;i--){int u=o[i];if(d[u]<INT_MAX)for(auto&[v,w]:g[u])d[v]=min(d[v],d[u]+w);}return d;}
-@Shortest Path in Unit Weight Graph~V+E~vector<int> f(vector<vector<int>>&g,int s){vector<int>d(g.size(),-1),q{s};d[s]=0;
- for(int i=0;i<q.size();i++)for(int v:g[q[i]])if(d[v]<0){d[v]=d[q[i]]+1;q.push_back(v);}return d;}
-@Word Ladder I~N·L·26~int f(string a,string b,vector<string>&w){unordered_set<string>s(w.begin(),w.end());queue<pair<string,int>>q;q.push({a,1});s.erase(a);
- while(q.size()){auto [x,d]=q.front();q.pop();if(x==b)return d;for(int i=0;i<x.size();i++){string y=x;for(char c='a';c<='z';c++){y[i]=c;if(s.erase(y))q.push({y,d+1});}}}return 0;}
-@Word Ladder II~BFS plus output size~vector<vector<string>> f(string a,string b,vector<string>&w){unordered_set<string>s(w.begin(),w.end());s.erase(a);
- unordered_map<string,vector<string>>par;unordered_set<string>cur{a};while(cur.size()&&!cur.count(b)){unordered_set<string>nx;
- for(auto&x:cur)for(int i=0;i<x.size();i++){string y=x;for(char c='a';c<='z';c++){y[i]=c;if(s.count(y)){nx.insert(y);par[y].push_back(x);}}}
- for(auto&y:nx)s.erase(y);cur=nx;}vector<vector<string>>r;if(!cur.count(b))return r;vector<string>path{b};
- function<void(const string&)>go=[&](const string&x){if(x==a){r.emplace_back(path.rbegin(),path.rend());return;}for(auto&p:par[x]){path.push_back(p);go(p);path.pop_back();}};go(b);return r;}
-@Print Shortest Path~E log V, returns {} if unreachable~vector<int> f(vector<vector<pair<int,int>>>&g,int s,int t){vector<long>d(g.size(),LONG_MAX);vector<int>p(g.size(),-1);
- priority_queue<pair<long,int>,vector<pair<long,int>>,greater<>>q;d[s]=0;q.push({0,s});while(q.size()){auto [x,u]=q.top();q.pop();if(x>d[u])continue;
- for(auto&[v,w]:g[u])if(x+w<d[v]){d[v]=x+w;p[v]=u;q.push({d[v],v});}}vector<int>r;if(d[t]==LONG_MAX)return r;for(int u=t;u>=0;u=p[u])r.push_back(u);reverse(r.begin(),r.end());return r;}
-@Shortest Distance in Binary Maze~cells, 4 directions, 1 = open~int f(vector<vector<int>>g,pair<int,int>a,pair<int,int>b){if(!g[a.first][a.second])return -1;
- queue<array<int,3>>q;q.push({a.first,a.second,0});g[a.first][a.second]=0;int s[]={1,0,-1,0,1};while(q.size()){auto [i,j,d]=q.front();q.pop();if(i==b.first&&j==b.second)return d;
- for(int k=0;k<4;k++){int x=i+s[k],y=j+s[k+1];if(x>=0&&y>=0&&x<g.size()&&y<g[0].size()&&g[x][y]){g[x][y]=0;q.push({x,y,d+1});}}}return -1;}
-@Path with Minimum Effort~cells·log~int f(vector<vector<int>>&g){int n=g.size(),m=g[0].size(),s[]={1,0,-1,0,1};vector<vector<int>>d(n,vector<int>(m,INT_MAX));
- priority_queue<array<int,3>,vector<array<int,3>>,greater<>>q;q.push({0,0,0});d[0][0]=0;while(q.size()){auto [e,i,j]=q.top();q.pop();if(i==n-1&&j==m-1)return e;
- for(int k=0;k<4;k++){int x=i+s[k],y=j+s[k+1];if(x<0||y<0||x>=n||y>=m)continue;int v=max(e,abs(g[x][y]-g[i][j]));if(v<d[x][y]){d[x][y]=v;q.push({v,x,y});}}}return 0;}
-@Cheapest Flights within K Stops~K·E~int f(int n,vector<vector<int>>&e,int s,int t,int k){vector<int>d(n,1e9);d[s]=0;for(int i=0;i<=k;i++){auto nx=d;
- for(auto&x:e)nx[x[1]]=min(nx[x[1]],d[x[0]]+x[2]);d=nx;}return d[t]>=1e9?-1:d[t];}
-@Minimum Multiplications to Reach End~mod·len, mod 100000~int f(vector<int>&a,int s,int e){const int M=100000;vector<int>d(M,-1),q{s};d[s]=0;
- for(int i=0;i<q.size();i++){int u=q[i];if(u==e)return d[u];for(int x:a){int v=1LL*u*x%M;if(d[v]<0){d[v]=d[u]+1;q.push_back(v);}}}return -1;}
-@Number of Ways to Arrive at Destination~E log V~int f(int n,vector<vector<int>>&e){vector<vector<pair<int,int>>>g(n);for(auto&x:e){g[x[0]].push_back({x[1],x[2]});g[x[1]].push_back({x[0],x[2]});}
- vector<long>d(n,LONG_MAX),w(n);priority_queue<pair<long,int>,vector<pair<long,int>>,greater<>>q;d[0]=0;w[0]=1;q.push({0,0});
- while(q.size()){auto [x,u]=q.top();q.pop();if(x>d[u])continue;for(auto&[v,c]:g[u]){if(x+c<d[v]){d[v]=x+c;w[v]=w[u];q.push({d[v],v});}else if(x+c==d[v])w[v]=(w[v]+w[u])%1000000007;}}return w[n-1];}
-@City with Smallest Number of Neighbors~V³, Floyd-Warshall~int f(int n,vector<vector<int>>&e,int t){vector<vector<int>>d(n,vector<int>(n,1e9));for(int i=0;i<n;i++)d[i][i]=0;
- for(auto&x:e)d[x[0]][x[1]]=d[x[1]][x[0]]=x[2];for(int k=0;k<n;k++)for(int i=0;i<n;i++)for(int j=0;j<n;j++)d[i][j]=min(d[i][j],d[i][k]+d[k][j]);
- int best=-1,c=INT_MAX;for(int i=0;i<n;i++){int x=count_if(d[i].begin(),d[i].end(),[&](int v){return v<=t;});if(x<=c){c=x;best=i;}}return best;}
-@Disjoint Set~near O(1) per operation~struct DSU{vector<int>p,s;DSU(int n):p(n),s(n,1){iota(p.begin(),p.end(),0);}
- int find(int x){return p[x]==x?x:p[x]=find(p[x]);}bool unite(int a,int b){a=find(a);b=find(b);if(a==b)return false;if(s[a]<s[b])swap(a,b);p[b]=a;s[a]+=s[b];return true;}};
-@Find MST Weight~E log E, Kruskal, edges {u,v,w}~int f(int n,vector<vector<int>>e){sort(e.begin(),e.end(),[](auto&a,auto&b){return a[2]<b[2];});vector<int>p(n);iota(p.begin(),p.end(),0);
- auto find=[&](int x){while(p[x]!=x)x=p[x]=p[p[x]];return x;};int s=0;for(auto&x:e){int a=find(x[0]),b=find(x[1]);if(a!=b){p[a]=b;s+=x[2];}}return s;}
-@Operations to Make Network Connected~V+E~int f(int n,vector<vector<int>>&e){if(e.size()<n-1)return -1;vector<int>p(n);iota(p.begin(),p.end(),0);
- auto find=[&](int x){while(p[x]!=x)x=p[x]=p[p[x]];return x;};for(auto&x:e){int a=find(x[0]),b=find(x[1]);if(a!=b){p[a]=b;n--;}}return n-1;}
-@Accounts Merge~N log N~vector<vector<string>> f(vector<vector<string>>&a){vector<int>p(a.size());iota(p.begin(),p.end(),0);auto find=[&](int x){while(p[x]!=x)x=p[x]=p[p[x]];return x;};
- map<string,int>own;for(int i=0;i<a.size();i++)for(int j=1;j<a[i].size();j++){auto [it,fresh]=own.emplace(a[i][j],i);if(!fresh)p[find(i)]=find(it->second);}
- map<int,vector<string>>g;for(auto&[mail,i]:own)g[find(i)].push_back(mail);vector<vector<string>>r;for(auto&[i,v]:g){v.insert(v.begin(),a[i][0]);r.push_back(v);}return r;}
-@Number of Islands II~queries, near linear~vector<int> f(int n,int m,vector<pair<int,int>>&q){vector<int>p(n*m,-1),r;int c=0,s[]={1,0,-1,0,1};
- auto find=[&](int x){while(p[x]!=x)x=p[x]=p[p[x]];return x;};for(auto&[i,j]:q){int u=i*m+j;if(p[u]<0){p[u]=u;c++;for(int k=0;k<4;k++){int x=i+s[k],y=j+s[k+1];
- if(x<0||y<0||x>=n||y>=m||p[x*m+y]<0)continue;int a=find(x*m+y),b=find(u);if(a!=b){p[a]=b;c--;}}}r.push_back(c);}return r;}
-@Making a Large Island~n², square grid~int s[5]={1,0,-1,0,1};int fill(vector<vector<int>>&g,int i,int j,int id){if(i<0||j<0||i>=g.size()||j>=g.size()||g[i][j]!=1)return 0;
- g[i][j]=id;int c=1;for(int k=0;k<4;k++)c+=fill(g,i+s[k],j+s[k+1],id);return c;}
-int f(vector<vector<int>>g){int n=g.size(),best=0;vector<int>sz{0,0};for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(g[i][j]==1){sz.push_back(fill(g,i,j,sz.size()));best=max(best,sz.back());}
- for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(!g[i][j]){set<int>ids;for(int k=0;k<4;k++){int x=i+s[k],y=j+s[k+1];if(x>=0&&y>=0&&x<n&&y<n)ids.insert(g[x][y]);}
- int t=1;for(int d:ids)t+=sz[d];best=max(best,t);}return best;}
-@Most Stones Removed~n near linear~int f(vector<vector<int>>&a){unordered_map<int,int>p;int c=0;auto find=[&](int x){if(!p.count(x)){p[x]=x;c++;}while(p[x]!=x)x=p[x]=p[p[x]];return x;};
- for(auto&s:a){int x=find(s[0]),y=find(~s[1]);if(x!=y){p[x]=y;c--;}}return a.size()-c;}
-@Bridges in Graph~V+E, simple graph~void go(vector<vector<int>>&g,int u,int par,int&t,vector<int>&in,vector<int>&low,vector<vector<int>>&r){in[u]=low[u]=++t;
- for(int v:g[u]){if(v==par)continue;if(!in[v]){go(g,v,u,t,in,low,r);low[u]=min(low[u],low[v]);if(low[v]>in[u])r.push_back({u,v});}else low[u]=min(low[u],in[v]);}}
-vector<vector<int>> f(vector<vector<int>>&g){int t=0;vector<int>in(g.size()),low(g.size());vector<vector<int>>r;for(int i=0;i<g.size();i++)if(!in[i])go(g,i,-1,t,in,low,r);return r;}
-@Articulation Points~V+E~void go(vector<vector<int>>&g,int u,int par,int&t,vector<int>&in,vector<int>&low,set<int>&r){in[u]=low[u]=++t;int kids=0;
- for(int v:g[u]){if(v==par)continue;if(!in[v]){kids++;go(g,v,u,t,in,low,r);low[u]=min(low[u],low[v]);if(par>=0&&low[v]>=in[u])r.insert(u);}else low[u]=min(low[u],in[v]);}if(par<0&&kids>1)r.insert(u);}
-set<int> f(vector<vector<int>>&g){int t=0;vector<int>in(g.size()),low(g.size());set<int>r;for(int i=0;i<g.size();i++)if(!in[i])go(g,i,-1,t,in,low,r);return r;}
-@Climbing Stairs~n~int f(int n){int a=1,b=1;while(--n>0){int c=a+b;a=b;b=c;}return b;}
-@Frog Jump~n~int f(vector<int>&h){int a=0,b=0;for(int i=1;i<h.size();i++){int c=b+abs(h[i]-h[i-1]);if(i>1)c=min(c,a+abs(h[i]-h[i-2]));a=b;b=c;}return b;}
-@Frog Jump with K Distances~n·k~int f(vector<int>&h,int k){vector<int>d(h.size(),INT_MAX);d[0]=0;for(int i=1;i<h.size();i++)for(int j=max(0,i-k);j<i;j++)d[i]=min(d[i],d[j]+abs(h[i]-h[j]));return d.back();}
-@Maximum Sum of Non-adjacent Elements~n, non-negative values~int f(vector<int>&a){int x=0,y=0;for(int v:a){int z=max(y,x+v);x=y;y=z;}return y;}
-@House Robber~n, circular street~int go(vector<int>&a,int l,int r){int x=0,y=0;for(int i=l;i<r;i++){int z=max(y,x+a[i]);x=y;y=z;}return y;}
-int f(vector<int>&a){int n=a.size();return n==1?a[0]:max(go(a,0,n-1),go(a,1,n));}
-@Ninja's Training~n, 3 activities~int f(vector<vector<int>>&p){array<int,3>d{};for(auto&r:p){auto e=d;for(int i=0;i<3;i++)d[i]=r[i]+max(e[(i+1)%3],e[(i+2)%3]);}return max({d[0],d[1],d[2]});}
-@Unique Paths II~rows·cols~int f(vector<vector<int>>&g){vector<long>d(g[0].size());d[0]=1;for(auto&r:g)for(int j=0;j<r.size();j++){if(r[j])d[j]=0;else if(j)d[j]+=d[j-1];}return d.back();}
-@Minimum Falling Path Sum~rows·cols~int f(vector<vector<int>>g){int m=g[0].size();for(int i=1;i<g.size();i++)for(int j=0;j<m;j++){int b=g[i-1][j];if(j)b=min(b,g[i-1][j-1]);if(j+1<m)b=min(b,g[i-1][j+1]);g[i][j]+=b;}
- return *min_element(g.back().begin(),g.back().end());}
-@Triangle~n²~int f(vector<vector<int>>&t){auto d=t.back();for(int i=(int)t.size()-2;i>=0;i--)for(int j=0;j<=i;j++)d[j]=t[i][j]+min(d[j],d[j+1]);return d[0];}
-@Cherry Pickup II~rows·cols²·9~int f(vector<vector<int>>&g){int m=g[0].size();vector<vector<int>>d(m,vector<int>(m));for(int i=(int)g.size()-1;i>=0;i--){auto nx=d;
- for(int a=0;a<m;a++)for(int b=0;b<m;b++){int best=0;for(int x=max(0,a-1);x<=min(m-1,a+1);x++)for(int y=max(0,b-1);y<=min(m-1,b+1);y++)best=max(best,d[x][y]);
- nx[a][b]=best+g[i][a]+(a!=b?g[i][b]:0);}d=nx;}return d[0][m-1];}
-@Buy and Sell Stock II~n~int f(vector<int>&p){int r=0;for(int i=1;i<p.size();i++)r+=max(0,p[i]-p[i-1]);return r;}
-@Buy and Sell Stock III~n~int f(vector<int>&p){int b1=INT_MIN,s1=0,b2=INT_MIN,s2=0;for(int x:p){b1=max(b1,-x);s1=max(s1,b1+x);b2=max(b2,s1-x);s2=max(s2,b2+x);}return s2;}
-@Buy and Sell Stock IV~n·k~int f(int k,vector<int>&p){vector<int>b(k+1,-1e9),s(k+1);for(int x:p)for(int i=1;i<=k;i++){b[i]=max(b[i],s[i-1]-x);s[i]=max(s[i],b[i]+x);}return s[k];}
-@Buy and Sell Stock with Transaction Fee~n~int f(vector<int>&p,int fee){int cash=0,hold=-1e9;for(int x:p){hold=max(hold,cash-x);cash=max(cash,hold+x-fee);}return cash;}
-@Count Subsets with Sum K~n·k, non-negative values~long long f(vector<int>&a,int k){vector<long long>d(k+1);d[0]=1;for(int x:a)for(int s=k;s>=x;s--)d[s]+=d[s-x];return d[k];}
-@Count Partitions with Given Difference~n·sum, non-negative values~long long f(vector<int>&a,int diff){int t=accumulate(a.begin(),a.end(),0)-diff;if(t<0||t%2)return 0;t/=2;
- vector<long long>d(t+1);d[0]=1;for(int x:a)for(int s=t;s>=x;s--)d[s]+=d[s-x];return d[t];}
-@Target Sum~n·sum, non-negative values~int f(vector<int>&a,int target){int t=accumulate(a.begin(),a.end(),0)-target;if(t<0||t%2)return 0;t/=2;
- vector<int>d(t+1);d[0]=1;for(int x:a)for(int s=t;s>=x;s--)d[s]+=d[s-x];return d[t];}
-@Unbounded Knapsack~n·W~int f(vector<int>&wt,vector<int>&val,int W){vector<int>d(W+1);for(int i=0;i<wt.size();i++)for(int w=wt[i];w<=W;w++)d[w]=max(d[w],d[w-wt[i]]+val[i]);return d[W];}
-@Print Longest Increasing Subsequence~n²~vector<int> f(vector<int>&a){int n=a.size(),end=0;vector<int>d(n,1),p(n,-1),r;if(!n)return r;
- for(int i=0;i<n;i++){for(int j=0;j<i;j++)if(a[j]<a[i]&&d[j]+1>d[i]){d[i]=d[j]+1;p[i]=j;}if(d[i]>d[end])end=i;}
- for(int i=end;i>=0;i=p[i])r.push_back(a[i]);reverse(r.begin(),r.end());return r;}
-@Largest Divisible Subset~n², distinct positives~vector<int> f(vector<int>a){sort(a.begin(),a.end());int n=a.size(),end=0;vector<int>d(n,1),p(n,-1),r;if(!n)return r;
- for(int i=0;i<n;i++){for(int j=0;j<i;j++)if(a[i]%a[j]==0&&d[j]+1>d[i]){d[i]=d[j]+1;p[i]=j;}if(d[i]>d[end])end=i;}for(int i=end;i>=0;i=p[i])r.push_back(a[i]);return r;}
-@Longest String Chain~n·L²~int f(vector<string>w){sort(w.begin(),w.end(),[](auto&a,auto&b){return a.size()<b.size();});unordered_map<string,int>d;int best=0;
- for(auto&s:w){int v=1;for(int i=0;i<s.size();i++){string t=s;t.erase(i,1);if(d.count(t))v=max(v,d[t]+1);}d[s]=v;best=max(best,v);}return best;}
-@Longest Bitonic Subsequence~n², allows one-sided~int f(vector<int>&a){int n=a.size(),best=0;vector<int>l(n,1),r(n,1);for(int i=0;i<n;i++)for(int j=0;j<i;j++)if(a[j]<a[i])l[i]=max(l[i],l[j]+1);
- for(int i=n-1;i>=0;i--){for(int j=i+1;j<n;j++)if(a[j]<a[i])r[i]=max(r[i],r[j]+1);best=max(best,l[i]+r[i]-1);}return best;}
-@Number of Longest Increasing Subsequences~n²~int f(vector<int>&a){int n=a.size(),best=0,res=0;vector<int>d(n,1),c(n,1);for(int i=0;i<n;i++){for(int j=0;j<i;j++)if(a[j]<a[i]){
- if(d[j]+1>d[i]){d[i]=d[j]+1;c[i]=c[j];}else if(d[j]+1==d[i])c[i]+=c[j];}if(d[i]>best){best=d[i];res=c[i];}else if(d[i]==best)res+=c[i];}return res;}
-@Longest Common Substring~n·m~int f(string a,string b){vector<int>d(b.size()+1);int best=0;for(char x:a)for(int j=b.size();j>0;j--){d[j]=x==b[j-1]?d[j-1]+1:0;best=max(best,d[j]);}return best;}
-@Longest Palindromic Subsequence~n²~int f(string s){int n=s.size();string t(s.rbegin(),s.rend());vector<vector<int>>d(n+1,vector<int>(n+1));
- for(int i=1;i<=n;i++)for(int j=1;j<=n;j++)d[i][j]=s[i-1]==t[j-1]?d[i-1][j-1]+1:max(d[i-1][j],d[i][j-1]);return d[n][n];}
-@Minimum Insertions to Make String Palindrome~n²~int f(string s){int n=s.size();string t(s.rbegin(),s.rend());vector<vector<int>>d(n+1,vector<int>(n+1));
- for(int i=1;i<=n;i++)for(int j=1;j<=n;j++)d[i][j]=s[i-1]==t[j-1]?d[i-1][j-1]+1:max(d[i-1][j],d[i][j-1]);return n-d[n][n];}
-@Minimum Insertions and Deletions to Convert A to B~n·m, returns total operations~int f(string a,string b){int n=a.size(),m=b.size();vector<vector<int>>d(n+1,vector<int>(m+1));
- for(int i=1;i<=n;i++)for(int j=1;j<=m;j++)d[i][j]=a[i-1]==b[j-1]?d[i-1][j-1]+1:max(d[i-1][j],d[i][j-1]);return n+m-2*d[n][m];}
-@Shortest Common Supersequence~n·m~string f(string a,string b){int i=a.size(),j=b.size();vector<vector<int>>d(i+1,vector<int>(j+1));
- for(int x=1;x<=i;x++)for(int y=1;y<=j;y++)d[x][y]=a[x-1]==b[y-1]?d[x-1][y-1]+1:max(d[x-1][y],d[x][y-1]);string r;
- while(i&&j){if(a[i-1]==b[j-1]){r+=a[--i];j--;}else if(d[i-1][j]>d[i][j-1])r+=a[--i];else r+=b[--j];}while(i)r+=a[--i];while(j)r+=b[--j];reverse(r.begin(),r.end());return r;}
-@Distinct Subsequences~n·m~int f(string s,string t){vector<unsigned>d(t.size()+1);d[0]=1;for(char c:s)for(int j=t.size();j>0;j--)if(c==t[j-1])d[j]+=d[j-1];return d.back();}
-@Wildcard Matching~n·m~bool f(string s,string p){int i=0,j=0,star=-1,mark=0;while(i<s.size()){if(j<p.size()&&(p[j]=='?'||p[j]==s[i])){i++;j++;}
- else if(j<p.size()&&p[j]=='*'){star=j++;mark=i;}else if(star>=0){j=star+1;i=++mark;}else return false;}while(j<p.size()&&p[j]=='*')j++;return j==p.size();}
-@Burst Balloons~n³~int f(vector<int>a){a.insert(a.begin(),1);a.push_back(1);int n=a.size();vector<vector<int>>d(n,vector<int>(n));
- for(int len=2;len<n;len++)for(int l=0;l+len<n;l++){int r=l+len;for(int k=l+1;k<r;k++)d[l][r]=max(d[l][r],d[l][k]+d[k][r]+a[l]*a[k]*a[r]);}return d[0][n-1];}
-@Palindrome Partitioning II~n²~int f(string s){int n=s.size();vector<int>cut(n+1,n);cut[0]=-1;vector<vector<bool>>p(n,vector<bool>(n));
- for(int r=0;r<n;r++)for(int l=0;l<=r;l++)if(s[l]==s[r]&&(r-l<2||p[l+1][r-1])){p[l][r]=1;cut[r+1]=min(cut[r+1],cut[l]+1);}return cut[n];}
-@Longest Word with All Prefixes~total length, plus sort~string f(vector<string>w){sort(w.begin(),w.end());unordered_set<string>ok{""};string best;
- for(auto&s:w)if(s.size()&&ok.count(s.substr(0,s.size()-1))){ok.insert(s);if(s.size()>best.size())best=s;}return best;}
-@Number of Distinct Substrings~n², trie, counts non-empty~int f(string s){vector<map<char,int>>t(1);for(int i=0;i<s.size();i++){int u=0;for(int j=i;j<s.size();j++){
- if(!t[u].count(s[j])){t[u][s[j]]=t.size();t.push_back({});}u=t[u][s[j]];}}return t.size()-1;}
-@Reverse Every Word in a String~n, reverses word order~string f(string s){stringstream in(s);string w,r;while(in>>w)r=r.empty()?w:w+" "+r;return r;}
-@Minimum Bracket Reversals to Balance~n~int f(string s){if(s.size()%2)return -1;int open=0,close=0;for(char c:s)if(c=='{'||c=='(')open++;else if(open)open--;else close++;return (open+1)/2+(close+1)/2;}
-@Count and Say~total output length~string f(int n){string s="1";while(--n){string t;for(int i=0,j=0;i<s.size();i=j){while(j<s.size()&&s[j]==s[i])j++;t+=to_string(j-i)+s[i];}s=t;}return s;}
-@Shortest Palindrome~n, KMP~string f(string s){string r(s.rbegin(),s.rend()),t=s+"#"+r;vector<int>p(t.size());for(int i=1;i<t.size();i++){int k=p[i-1];while(k&&t[i]!=t[k])k=p[k-1];p[i]=k+(t[i]==t[k]);}
- return r.substr(0,s.size()-p.back())+s;}
-@Longest Happy Prefix~n, KMP~string f(string s){if(s.empty())return s;vector<int>p(s.size());for(int i=1;i<s.size();i++){int k=p[i-1];while(k&&s[i]!=s[k])k=p[k-1];p[i]=k+(s[i]==s[k]);}return s.substr(0,p.back());}
-@Print All Primes up to N~n log log n~vector<int> f(int n){vector<bool>comp(n+1);vector<int>r;for(int i=2;i<=n;i++)if(!comp[i]){r.push_back(i);for(long long j=1LL*i*i;j<=n;j+=i)comp[j]=1;}return r;}
-@Prime Factorisation~√n~vector<int> f(int n){vector<int>r;for(int i=2;i<=n/i;i++)while(n%i==0){r.push_back(i);n/=i;}if(n>1)r.push_back(n);return r;}
-@Count Primes in Range L to R~R log log R, 0 <= L <= R~int f(int L,int R){vector<bool>comp(R+1);int c=0;for(int i=2;i<=R;i++)if(!comp[i]){if(i>=L)c++;for(long long j=1LL*i*i;j<=R;j+=i)comp[j]=1;}return c;}`.split(/^@/m).filter(Boolean).forEach(b => {
-      const [title, time, ...code] = b.trim().split('~');
-      const t = SPRINTS_DATA.flatMap(s => s.days).flatMap(d => d.tasks).find(t => t.id[0] === 'x' && t.title === title);
-      if (!t) return;
-      t.striverKey = t.id;
-      STRIVER_SOLUTIONS_DB[t.id] = { own: true, category: 'Extra practice', striverTitle: title,
-        brute: '', better: '', optimal: 'Time: ' + time, complexity: 'Time: ' + time, cpp: code.join('~') };
-    });
-
-    String.raw`@Parking Lot~Classes: ParkingLot, Floor, Spot(type, vehicle), Vehicle, Ticket, Gate
-Patterns: Strategy for pricing and spot allocation
-Flow: enter -> find and lock spot -> ticket; exit -> fee -> pay -> free spot
-Watch: two gates claiming one spot
-@Logging Framework~Classes: Logger, LogMessage, Level, Appender(console, file, db), Formatter
-Patterns: Chain or level filter, Strategy for appenders
-Flow: log -> filter level -> format -> append
-Watch: thread safety, async queue, what to drop when full
-@Traffic Signal System~Classes: Intersection, Signal, Road, Phase, Controller
-Patterns: State (red, yellow, green), Strategy for timing
-Flow: controller runs phases on timers
-Watch: never two conflicting greens; emergency override
-@Vending Machine~Classes: Machine, Inventory, Product, Slot, Payment
-Patterns: State (idle, has money, dispensing), Strategy for payment
-Flow: select -> pay -> dispense -> change
-Watch: no stock, no change, cancel and refund
-@Task Management System~Classes: User, Project, Task(status, priority, assignee), Comment
-Patterns: Observer for notifications, State for task status
-Flow: create -> assign -> transition -> notify
-Watch: invalid transitions, concurrent edits (version field)
-@PubSub System~Classes: Broker, Topic, Publisher, Subscriber, Message
-Patterns: Observer, one queue per subscriber
-Flow: publish -> append to topic -> deliver -> acknowledge
-Watch: ordering, retries, duplicates, slow consumers
-@ATM Machine~Classes: ATM, Card, Account, BankService, CashDispenser, Transaction
-Patterns: State for session, Chain of Responsibility for notes
-Flow: card -> PIN -> choose -> debit -> dispense
-Watch: dispense failure needs a reversal
-@Hotel Management System~Classes: Hotel, Room, RoomType, Guest, Booking, Payment
-Patterns: Strategy for pricing, State for booking
-Flow: search dates -> hold -> pay -> confirm -> check in and out
-Watch: overlapping bookings, expiring holds
-@Elevator System~Classes: Building, Elevator, Request, Dispatcher, Door
-Patterns: Strategy for dispatch (SCAN or LOOK), State for car
-Flow: call -> pick car -> add stop -> move -> open
-Watch: capacity, starvation, out of service
-@Digital Wallet~Classes: User, Wallet, Transaction, Ledger, PaymentMethod
-Patterns: Strategy for payment method
-Flow: request with idempotency key -> debit and credit atomically
-Watch: store money as integers; lock accounts in a fixed order
-@Ride Booking App~Classes: Rider, Driver, Trip, Location, Matcher, Fare
-Patterns: Strategy for matching and fares, State for trip, Observer
-Flow: request -> match -> accept -> ride -> pay
-Watch: one driver offered two trips; cancellations
-@Music Streaming Platform~Classes: User, Song, Artist, Album, Playlist, Player, Subscription
-Patterns: State for player, Strategy for recommendations
-Flow: search -> select -> queue -> stream
-Watch: access by plan, shuffle and repeat
-@Big Countries~SELECT name, population, area FROM World
-WHERE area >= 3000000 OR population >= 25000000;
-@Profitable Customers in 2021~SELECT customer_id FROM Customers
-WHERE year = 2021 AND revenue > 0;
-@Employees Earning More Than Their Manager~SELECT e.name AS Employee FROM Employee e
-JOIN Employee m ON e.managerId = m.id
-WHERE e.salary > m.salary;
-@Swap Consecutive Seats~SELECT CASE
-  WHEN id % 2 = 0 THEN id - 1
-  WHEN id = (SELECT MAX(id) FROM Seat) THEN id
-  ELSE id + 1 END AS id, student
-FROM Seat ORDER BY id;
-@Find Quiet Students in All Exams~WITH r AS (
-  SELECT student_id,
-    RANK() OVER (PARTITION BY exam_id ORDER BY score) lo,
-    RANK() OVER (PARTITION BY exam_id ORDER BY score DESC) hi
-  FROM Exam)
-SELECT s.student_id, s.student_name FROM Student s
-JOIN r ON r.student_id = s.student_id
-GROUP BY s.student_id, s.student_name
-HAVING SUM(lo = 1 OR hi = 1) = 0
-ORDER BY s.student_id;`.split(/^@/m).filter(Boolean).forEach(b => {
-      const i = b.indexOf('~'), title = b.slice(0, i), text = b.slice(i + 1).trim();
-      const t = SPRINTS_DATA.flatMap(s => s.days).flatMap(d => d.tasks).find(t => t.id[0] === 'x' && t.title === title);
-      if (!t) return;
-      if (t.type === 'LLD' && DESIGN_GUIDES_DB[t.id]) {
-        t.designKey = t.id;
-        t.mins = 90;
-        return;
-      }
-      const sql = t.type === 'SQL', note = sql ? 'SQL query' : 'Design outline';
-      t.striverKey = t.id;
-      STRIVER_SOLUTIONS_DB[t.id] = { own: true, kind: sql ? 'SQL' : 'LLD', heading: note, category: 'Extra practice',
-        striverTitle: title, brute: '', better: '', optimal: note, complexity: note, cpp: text };
-    });
-
     const DESIGN_GUIDES_DB = {
   "d64-t1": {
     "kind": "HLD",
@@ -4013,6 +3505,516 @@ ORDER BY s.student_id;`.split(/^@/m).filter(Boolean).forEach(b => {
     "code": "import java.util.*;\n\nenum PlayerState { STOPPED, PLAYING, PAUSED }\nenum RepeatMode { NONE, ONE, ALL }\nenum PlanTier { FREE, PREMIUM }\n\nrecord Song(String id, String title, String artist, int durationSec) {}\n\nclass MusicPlayer {\n    private final PlanTier tier;\n    private final List<Song> queue = new ArrayList<>();\n    private int currentIndex = -1;\n    private PlayerState state = PlayerState.STOPPED;\n    private RepeatMode repeatMode = RepeatMode.NONE;\n    private int hourlySkips = 0;\n\n    public MusicPlayer(PlanTier tier) { this.tier = tier; }\n\n    public void loadPlaylist(List<Song> songs, boolean shuffle) {\n        queue.clear();\n        queue.addAll(songs);\n        if (shuffle) Collections.shuffle(queue);\n        currentIndex = queue.isEmpty() ? -1 : 0;\n        state = queue.isEmpty() ? PlayerState.STOPPED : PlayerState.PLAYING;\n    }\n\n    public Song next() {\n        if (queue.isEmpty()) return null;\n        if (tier == PlanTier.FREE && ++hourlySkips > 6) {\n            throw new IllegalStateException(\"Free tier skip limit reached; upgrade to Premium\");\n        }\n        if (repeatMode == RepeatMode.ONE) return queue.get(currentIndex);\n        if (currentIndex + 1 < queue.size()) {\n            currentIndex++;\n        } else if (repeatMode == RepeatMode.ALL) {\n            currentIndex = 0;\n        } else {\n            state = PlayerState.STOPPED;\n            return null;\n        }\n        state = PlayerState.PLAYING;\n        return queue.get(currentIndex);\n    }\n\n    public void pause() { if (state == PlayerState.PLAYING) state = PlayerState.PAUSED; }\n    public void resume() { if (state == PlayerState.PAUSED) state = PlayerState.PLAYING; }\n}"
   }
 };
+
+
+    // --- Extra practice: problems not in Striver's SDE Sheet ---
+    const EXTRA = {
+      1: "Selection Sort|Bubble Sort|Insertion Sort|Merge Sort|Quick Sort|Linear Search|Largest Element|Second Largest Element|Left Rotate Array by One|Left Rotate Array by K Places|Move Zeros to End|Find Missing Number|Union of Two Sorted Arrays|Intersection of Two Sorted Arrays|Leaders in an Array|Rearrange Array Elements by Sign|Print Matrix in Spiral Order|Pascal's Triangle II|Pascal's Triangle III|Longest Subarray with Sum K|Count Subarrays with Given Sum|Reverse a String II|Palindrome Check|Largest Odd Number in a String|Longest Common Prefix|Isomorphic Strings|Rotate String|Valid Anagram|Sort Characters by Frequency|Search X in Sorted Array|Lower Bound|Upper Bound|Search Insert Position|Floor and Ceil in Sorted Array|First and Last Occurrence|Search in Rotated Sorted Array II|Find Minimum in Rotated Sorted Array|Number of Times Array Is Rotated|Square Root of a Number",
+      2: "Find the Smallest Divisor|Koko Eating Bananas|Minimum Days to Make M Bouquets|Find Peak Element|Minimize Max Distance to Gas Station|Split Array Largest Sum|Row with Maximum 1s|Search in 2D Matrix II|Find Peak Element II|Generate Parentheses|Power Set|Subsequence with Sum K Exists|Count Subsequences with Sum K|Subsets I|Combination Sum III|Letter Combinations of a Phone Number|Word Search|Linked List Insertions and Deletions (Head, Tail, Kth, Value)|Doubly Linked List Operations|Segregate Odd and Even Nodes|Sort a Linked List of 0s, 1s and 2s|Add One to a Number as Linked List|Delete the Middle Node of Linked List",
+      3: "Length of Loop in Linked List|Sort Linked List|Delete All Occurrences of a Key in DLL|Remove Duplicates from Sorted DLL|Minimum Bit Flips to Convert Number|Single Number I|Single Number II|Single Number III|Divide Two Integers without Multiplication or Division|XOR of Numbers in a Range|Maximum Points from Cards|Max Consecutive Ones III|Fruit Into Baskets|Longest Substring with At Most K Distinct Characters|Longest Repeating Character Replacement|Minimum Window Substring|Substrings Containing All Three Characters|Binary Subarrays with Sum|Count Nice Subarrays|Stack and Queue using Linked List|Next Greater Element II|Asteroid Collision|Sum of Subarray Minimums|Sum of Subarray Ranges|Remove K Digits|Maximal Rectangle|Lemonade Change|Jump Game I|Shortest Job First|Non-overlapping Intervals|Insert Interval|Valid Parenthesis String|Candy",
+      4: "Balanced Binary Tree|Maximum Path Sum in Binary Tree|Boundary Traversal|Maximum Width of Binary Tree|All Nodes at Distance K|Minimum Time to Burn Binary Tree|Count Nodes in Complete Binary Tree|Search in BST|Floor and Ceil in BST|Insert and Delete in BST|Kth Smallest and Largest in BST|Inorder Successor and Predecessor in BST|Recover BST with Two Nodes Swapped|Heapify|Build Heap|Implement Min and Max Heap|Check if Array Is a Min Heap|Convert Min Heap to Max Heap|Heap Sort|Connected Components|Number of Provinces|Flood Fill|Number of Enclaves|Distance of Nearest Cell Having One|Surrounded Regions|Number of Distinct Islands|Find Eventual Safe States|Course Schedule I|Course Schedule II|Alien Dictionary",
+      5: "Shortest Path in DAG|Shortest Path in Unit Weight Graph|Word Ladder I|Word Ladder II|Print Shortest Path|Shortest Distance in Binary Maze|Path with Minimum Effort|Cheapest Flights within K Stops|Minimum Multiplications to Reach End|Number of Ways to Arrive at Destination|City with Smallest Number of Neighbors|Disjoint Set|Find MST Weight|Operations to Make Network Connected|Accounts Merge|Number of Islands II|Making a Large Island|Most Stones Removed|Bridges in Graph|Articulation Points|Climbing Stairs|Frog Jump|Frog Jump with K Distances|Maximum Sum of Non-adjacent Elements|House Robber|Ninja's Training|Unique Paths II|Minimum Falling Path Sum|Triangle|Cherry Pickup II|Buy and Sell Stock II|Buy and Sell Stock III|Buy and Sell Stock IV|Buy and Sell Stock with Transaction Fee",
+      6: "Count Subsets with Sum K|Count Partitions with Given Difference|Target Sum|Unbounded Knapsack|Print Longest Increasing Subsequence|Largest Divisible Subset|Longest String Chain|Longest Bitonic Subsequence|Number of Longest Increasing Subsequences|Longest Common Substring|Longest Palindromic Subsequence|Minimum Insertions to Make String Palindrome|Minimum Insertions and Deletions to Convert A to B|Shortest Common Supersequence|Distinct Subsequences|Wildcard Matching|Burst Balloons|Palindrome Partitioning II|Longest Word with All Prefixes|Number of Distinct Substrings|Reverse Every Word in a String|Minimum Bracket Reversals to Balance|Count and Say|Shortest Palindrome|Longest Happy Prefix|Print All Primes up to N|Prime Factorisation|Count Primes in Range L to R",
+      8: "Parking Lot|Logging Framework|Traffic Signal System|Vending Machine|Task Management System|PubSub System|ATM Machine|Hotel Management System|Elevator System|Digital Wallet|Ride Booking App|Music Streaming Platform",
+      9: "Big Countries|Profitable Customers in 2021|Employees Earning More Than Their Manager|Swap Consecutive Seats|Find Quiet Students in All Exams"
+    };
+    SPRINTS_DATA.forEach(s => {
+      if (!EXTRA[s.id]) return;
+      const type = s.id === 8 ? 'LLD' : s.id === 9 ? 'SQL' : 'DSA';
+      const find = n => 'https://www.google.com/search?q=' + encodeURIComponent(
+        type === 'DSA' ? 'takeuforward ' + n : type === 'SQL' ? 'leetcode SQL ' + n : n + ' low level design');
+      s.days.push({
+        day: 100 + s.id,
+        title: 'Extra practice (outside the SDE Sheet)',
+        tasks: EXTRA[s.id].split('|').map(n => ({
+          id: 'x' + s.id + '-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          title: n, type, striverKey: null,
+          links: [{ label: type === 'DSA' ? 'Find TUF solution' : 'Find solution', url: find(n) }]
+        }))
+      });
+    });
+
+    String.raw`@Selection Sort~n²~void f(vector<int>&a){for(int i=0;i<a.size();i++)swap(a[i],*min_element(a.begin()+i,a.end()));}
+@Bubble Sort~n²~void f(vector<int>&a){for(int e=a.size();e>1;e--)for(int i=1;i<e;i++)if(a[i-1]>a[i])swap(a[i-1],a[i]);}
+@Insertion Sort~n²~void f(vector<int>&a){for(int i=1;i<a.size();i++)for(int j=i;j>0&&a[j-1]>a[j];j--)swap(a[j-1],a[j]);}
+@Merge Sort~n log n, O(n) space~void f(vector<int>&a,int l,int r){ // [l,r)
+ if(r-l<2)return; int m=(l+r)/2; f(a,l,m); f(a,m,r);
+ inplace_merge(a.begin()+l,a.begin()+m,a.begin()+r); // know how to hand-write this merge
+}
+@Quick Sort~n log n average~void f(vector<int>&a,int l,int r){ // [l,r]
+ if(l>=r)return; swap(a[l+rand()%(r-l+1)],a[r]); int p=l;
+ for(int i=l;i<r;i++)if(a[i]<a[r])swap(a[i],a[p++]);
+ swap(a[p],a[r]); f(a,l,p-1); f(a,p+1,r);}
+@Linear Search~n~int f(vector<int>&a,int x){for(int i=0;i<a.size();i++)if(a[i]==x)return i;return -1;}
+@Largest Element~n~int f(vector<int>&a){return *max_element(a.begin(),a.end());}
+@Second Largest Element~n~int f(vector<int>&a){long b=LONG_MIN,s=LONG_MIN;
+ for(int x:a){if(x>b){s=b;b=x;}else if(x<b&&x>s)s=x;} return s==LONG_MIN?-1:s;}
+@Left Rotate Array by One~n~void f(vector<int>&a){if(a.size())rotate(a.begin(),a.begin()+1,a.end());}
+@Left Rotate Array by K Places~n~void f(vector<int>&a,int k){if(a.empty())return;k%=a.size();
+ reverse(a.begin(),a.begin()+k);reverse(a.begin()+k,a.end());reverse(a.begin(),a.end());}
+@Move Zeros to End~n~void f(vector<int>&a){int p=0;for(int i=0;i<a.size();i++)if(a[i])swap(a[p++],a[i]);}
+@Find Missing Number~n~int f(vector<int>&a){int x=a.size();for(int i=0;i<a.size();i++)x^=i^a[i];return x;} // values 0..n
+@Union of Two Sorted Arrays~n+m~vector<int> f(vector<int>&a,vector<int>&b){vector<int>r;
+ set_union(a.begin(),a.end(),b.begin(),b.end(),back_inserter(r));
+ r.erase(unique(r.begin(),r.end()),r.end());return r;}
+@Intersection of Two Sorted Arrays~n+m~vector<int> f(vector<int>&a,vector<int>&b){vector<int>r;int i=0,j=0;
+ while(i<a.size()&&j<b.size()){if(a[i]<b[j])i++;else if(a[i]>b[j])j++;else{r.push_back(a[i]);i++;j++;}}return r;}
+@Leaders in an Array~n~vector<int> f(vector<int>&a){vector<int>r;int m=INT_MIN;
+ for(int i=a.size()-1;i>=0;i--)if(r.empty()||a[i]>m){m=a[i];r.push_back(m);}
+ reverse(r.begin(),r.end());return r;}
+@Rearrange Array Elements by Sign~n~vector<int> f(vector<int>&a){vector<int>r(a.size());int p=0,q=1; // equal counts
+ for(int x:a){int&i=x>0?p:q;r[i]=x;i+=2;}return r;}
+@Print Matrix in Spiral Order~n·m~vector<int> f(vector<vector<int>>&g){vector<int>r;int t=0,b=g.size()-1,l=0,h=g[0].size()-1;
+ while(t<=b&&l<=h){for(int j=l;j<=h;j++)r.push_back(g[t][j]);t++;
+  for(int i=t;i<=b;i++)r.push_back(g[i][h]);h--;
+  if(t<=b){for(int j=h;j>=l;j--)r.push_back(g[b][j]);b--;}
+  if(l<=h){for(int i=b;i>=t;i--)r.push_back(g[i][l]);l++;}}return r;}
+@Pascal's Triangle II~row, 0-indexed: O(r)~vector<long long> f(int r){vector<long long>v{1};
+ for(int i=1;i<=r;i++)v.push_back(v.back()*(r-i+1)/i);return v;}
+@Pascal's Triangle III~first n rows: O(n²)~vector<vector<int>> f(int n){vector<vector<int>>t;
+ for(int i=0;i<n;i++){t.emplace_back(i+1,1);for(int j=1;j<i;j++)t[i][j]=t[i-1][j-1]+t[i-1][j];}return t;}
+@Longest Subarray with Sum K~n~int f(vector<int>&a,long long k){unordered_map<long long,int>m{{0,-1}};long long s=0;int best=0;
+ for(int i=0;i<a.size();i++){s+=a[i];if(m.count(s-k))best=max(best,i-m[s-k]);m.emplace(s,i);}return best;}
+@Count Subarrays with Given Sum~n~int f(vector<int>&a,int k){unordered_map<long long,int>m{{0,1}};long long s=0;int c=0;
+ for(int x:a){s+=x;if(m.count(s-k))c+=m[s-k];m[s]++;}return c;}
+@Reverse a String II~n~string f(string s,int k){for(int i=0;i<s.size();i+=2*k)reverse(s.begin()+i,s.begin()+min<int>(i+k,s.size()));return s;}
+@Palindrome Check~n~bool f(const string&s){return equal(s.begin(),s.begin()+s.size()/2,s.rbegin());}
+@Largest Odd Number in a String~n~string f(string s){while(s.size()&&(s.back()-'0')%2==0)s.pop_back();return s;}
+@Longest Common Prefix~total length, plus sort~string f(vector<string>v){sort(v.begin(),v.end());int i=0;
+ while(i<v[0].size()&&v[0][i]==v.back()[i])i++;return v[0].substr(0,i);}
+@Isomorphic Strings~n~bool f(string s,string t){if(s.size()!=t.size())return false;int a[256]={},b[256]={};
+ for(int i=0;i<s.size();i++){unsigned char x=s[i],y=t[i];if(a[x]!=b[y])return false;a[x]=b[y]=i+1;}return true;}
+@Rotate String~n² worst case~bool f(string s,string g){return s.size()==g.size()&&(s+s).find(g)!=string::npos;}
+@Valid Anagram~n log n~bool f(string s,string t){sort(s.begin(),s.end());sort(t.begin(),t.end());return s==t;}
+@Sort Characters by Frequency~n~string f(string s){unordered_map<char,int>m;for(char c:s)m[c]++;
+ vector<pair<int,char>>v;for(auto&p:m)v.push_back({p.second,p.first});sort(v.rbegin(),v.rend());
+ string r;for(auto&p:v)r.append(p.first,p.second);return r;}
+@Search X in Sorted Array~log n~int f(vector<int>&a,int x){auto i=lower_bound(a.begin(),a.end(),x);return i!=a.end()&&*i==x?i-a.begin():-1;}
+@Lower Bound~log n~int f(vector<int>&a,int x){int l=0,h=a.size();while(l<h){int m=(l+h)/2;if(a[m]<x)l=m+1;else h=m;}return l;}
+@Upper Bound~log n~int f(vector<int>&a,int x){int l=0,h=a.size();while(l<h){int m=(l+h)/2;if(a[m]<=x)l=m+1;else h=m;}return l;}
+@Search Insert Position~log n~int f(vector<int>&a,int x){return lower_bound(a.begin(),a.end(),x)-a.begin();}
+@Floor and Ceil in Sorted Array~log n~pair<int,int> f(vector<int>&a,int x){auto u=upper_bound(a.begin(),a.end(),x),l=lower_bound(a.begin(),a.end(),x);
+ return {u==a.begin()?-1:*prev(u),l==a.end()?-1:*l};} // {floor, ceil}
+@First and Last Occurrence~log n~pair<int,int> f(vector<int>&a,int x){auto r=equal_range(a.begin(),a.end(),x);
+ if(r.first==r.second)return {-1,-1};return {r.first-a.begin(),r.second-a.begin()-1};}
+@Search in Rotated Sorted Array II~log n average, n worst~bool f(vector<int>&a,int x){int l=0,h=a.size()-1;
+ while(l<=h){int m=(l+h)/2;if(a[m]==x)return true;
+  if(a[l]==a[m]&&a[m]==a[h]){l++;h--;}
+  else if(a[l]<=a[m]){if(a[l]<=x&&x<a[m])h=m-1;else l=m+1;}
+  else{if(a[m]<x&&x<=a[h])l=m+1;else h=m-1;}}return false;}
+@Find Minimum in Rotated Sorted Array~log n, distinct values~int f(vector<int>&a){int l=0,h=a.size()-1;while(l<h){int m=(l+h)/2;if(a[m]>a[h])l=m+1;else h=m;}return a[l];}
+@Number of Times Array Is Rotated~log n, distinct values~int f(vector<int>&a){int l=0,h=a.size()-1;while(l<h){int m=(l+h)/2;if(a[m]>a[h])l=m+1;else h=m;}return l;}
+@Square Root of a Number~log n, floor~int f(int n){long l=0,h=n;while(l<h){long m=(l+h+1)/2;if(m<=n/m)l=m;else h=m-1;}return l;}
+@Find the Smallest Divisor~n log max~int f(vector<int>&a,int t){int l=1,h=*max_element(a.begin(),a.end());
+ while(l<h){int m=(l+h)/2;long s=0;for(int x:a)s+=(x+m-1L)/m;if(s<=t)h=m;else l=m+1;}return l;}
+@Koko Eating Bananas~n log max~int f(vector<int>&a,int H){int l=1,h=*max_element(a.begin(),a.end());
+ while(l<h){int m=(l+h)/2;long s=0;for(int x:a)s+=(x+m-1L)/m;if(s<=H)h=m;else l=m+1;}return l;}
+@Minimum Days to Make M Bouquets~n log max~int f(vector<int>&a,int m,int k){if(1L*m*k>a.size())return -1;
+ int l=1,h=*max_element(a.begin(),a.end());while(l<h){int d=(l+h)/2,run=0,c=0;
+ for(int x:a){run=x<=d?run+1:0;if(run==k){c++;run=0;}}if(c>=m)h=d;else l=d+1;}return l;}
+@Find Peak Element~log n~int f(vector<int>&a){int l=0,h=a.size()-1;while(l<h){int m=(l+h)/2;if(a[m]<a[m+1])l=m+1;else h=m;}return l;}
+@Minimize Max Distance to Gas Station~n log(range/1e-6)~double f(vector<int>&a,int k){double l=0,h=a.back()-a[0];
+ while(h-l>1e-6){double m=(l+h)/2;long c=0;for(int i=1;i<a.size();i++)c+=ceil((a[i]-a[i-1])/m)-1;if(c>k)l=m;else h=m;}return h;}
+@Split Array Largest Sum~n log sum~int f(vector<int>&a,int k){long l=*max_element(a.begin(),a.end()),h=accumulate(a.begin(),a.end(),0L);
+ while(l<h){long m=(l+h)/2,s=0;int p=1;for(int x:a){if(s+x>m){p++;s=0;}s+=x;}if(p<=k)h=m;else l=m+1;}return l;}
+@Row with Maximum 1s~rows log cols, sorted rows~int f(vector<vector<int>>&g){int best=-1,c=0;
+ for(int i=0;i<g.size();i++){int k=g[i].end()-lower_bound(g[i].begin(),g[i].end(),1);if(k>c){c=k;best=i;}}return best;}
+@Search in 2D Matrix II~n+m~bool f(vector<vector<int>>&g,int x){int i=0,j=g[0].size()-1;
+ while(i<g.size()&&j>=0){if(g[i][j]==x)return true;if(g[i][j]>x)j--;else i++;}return false;}
+@Find Peak Element II~rows log cols~vector<int> f(vector<vector<int>>&g){int l=0,h=g[0].size()-1;
+ while(l<=h){int m=(l+h)/2,r=0;for(int i=1;i<g.size();i++)if(g[i][m]>g[r][m])r=i;
+ if(m>0&&g[r][m-1]>g[r][m])h=m-1;else if(m+1<g[0].size()&&g[r][m+1]>g[r][m])l=m+1;else return {r,m};}return {-1,-1};}
+@Generate Parentheses~Catalan(n)·n~void f(int o,int c,string s,vector<string>&r){ // call f(n,n,"",r)
+ if(!o&&!c){r.push_back(s);return;}if(o)f(o-1,c,s+'(',r);if(c>o)f(o,c-1,s+')',r);}
+@Power Set~n·2ⁿ~vector<vector<int>> f(vector<int>&a){vector<vector<int>>r{{}};
+ for(int x:a)for(int i=0,n=r.size();i<n;i++){auto v=r[i];v.push_back(x);r.push_back(v);}return r;}
+@Subsequence with Sum K Exists~n·k, non-negative values~bool f(vector<int>&a,int k){vector<bool>d(k+1);d[0]=1;
+ for(int x:a)for(int s=k;s>=x;s--)if(d[s-x])d[s]=1;return d[k];}
+@Count Subsequences with Sum K~n·k, non-negative values~long long f(vector<int>&a,int k){vector<long long>d(k+1);d[0]=1;
+ for(int x:a)for(int s=k;s>=x;s--)d[s]+=d[s-x];return d[k];}
+@Subsets I~2ⁿ log 2ⁿ, sorted subset sums~vector<int> f(vector<int>&a){vector<int>r{0};
+ for(int x:a)for(int i=0,n=r.size();i<n;i++)r.push_back(r[i]+x);sort(r.begin(),r.end());return r;}
+@Combination Sum III~C(9,k)~void f(int d,int k,int n,vector<int>&c,vector<vector<int>>&r){ // start d=1
+ if(!k){if(!n)r.push_back(c);return;}for(int i=d;i<=9&&i<=n;i++){c.push_back(i);f(i+1,k-1,n-i,c,r);c.pop_back();}}
+@Letter Combinations of a Phone Number~4ⁿ·n~vector<string> f(string d){if(d.empty())return {};
+ string k[]={"","","abc","def","ghi","jkl","mno","pqrs","tuv","wxyz"};vector<string>r{""};
+ for(char c:d){vector<string>t;for(auto&p:r)for(char x:k[c-'0'])t.push_back(p+x);r=t;}return r;}
+@Word Search~cells·3^len~bool dfs(vector<vector<char>>&g,const string&w,int i,int j,int k){
+ if(k==w.size())return true;if(i<0||j<0||i>=g.size()||j>=g[0].size()||g[i][j]!=w[k])return false;
+ char c=g[i][j];g[i][j]='#';bool ok=dfs(g,w,i+1,j,k+1)||dfs(g,w,i-1,j,k+1)||dfs(g,w,i,j+1,k+1)||dfs(g,w,i,j-1,k+1);
+ g[i][j]=c;return ok;}
+bool f(vector<vector<char>>&g,string w){for(int i=0;i<g.size();i++)for(int j=0;j<g[0].size();j++)if(dfs(g,w,i,j,0))return true;return false;}
+@Linked List Insertions and Deletions (Head, Tail, Kth, Value)~O(n)~// pos is 0-based; head = 0, tail = length
+ListNode* insertAt(ListNode*h,int pos,int v){ListNode d(0,h),*p=&d;while(pos--&&p->next)p=p->next;p->next=new ListNode(v,p->next);return d.next;}
+ListNode* removeAt(ListNode*h,int pos){ListNode d(0,h),*p=&d;while(pos--&&p->next)p=p->next;if(auto q=p->next){p->next=q->next;delete q;}return d.next;}
+ListNode* removeValue(ListNode*h,int v){ListNode d(0,h),*p=&d;while(p->next&&p->next->val!=v)p=p->next;if(auto q=p->next){p->next=q->next;delete q;}return d.next;}
+@Doubly Linked List Operations~O(n)~// Node{int val; Node *prev,*next;}
+Node* insertHead(Node*h,int v){Node*n=new Node{v,nullptr,h};if(h)h->prev=n;return n;}
+Node* insertAfter(Node*p,int v){Node*n=new Node{v,p,p->next};if(p->next)p->next->prev=n;p->next=n;return n;}
+Node* erase(Node*h,Node*x){if(x->prev)x->prev->next=x->next;else h=x->next;if(x->next)x->next->prev=x->prev;delete x;return h;}
+@Segregate Odd and Even Nodes~n, by position~ListNode* f(ListNode*h){if(!h)return h;ListNode*o=h,*e=h->next,*eh=e;
+ while(e&&e->next){o=o->next=e->next;e=e->next=o->next;}o->next=eh;return h;}
+@Sort a Linked List of 0s, 1s and 2s~n~ListNode* f(ListNode*h){int c[3]={};for(auto p=h;p;p=p->next)c[p->val]++;
+ int v=0;for(auto p=h;p;p=p->next){while(!c[v])v++;p->val=v;c[v]--;}return h;}
+@Add One to a Number as Linked List~n~int go(ListNode*p){if(!p)return 1;int s=p->val+go(p->next);p->val=s%10;return s/10;}
+ListNode* f(ListNode*h){return go(h)?new ListNode(1,h):h;}
+@Delete the Middle Node of Linked List~n~ListNode* f(ListNode*h){if(!h||!h->next)return nullptr;auto s=h,q=h->next->next;
+ while(q&&q->next){s=s->next;q=q->next->next;}auto m=s->next;s->next=m->next;delete m;return h;}
+@Length of Loop in Linked List~n~int f(ListNode*h){auto s=h,q=h;while(q&&q->next){s=s->next;q=q->next->next;
+ if(s==q){int c=1;for(q=q->next;q!=s;q=q->next)c++;return c;}}return 0;}
+@Sort Linked List~n log n~ListNode* f(ListNode*h){if(!h||!h->next)return h;auto s=h,q=h->next;
+ while(q&&q->next){s=s->next;q=q->next->next;}auto r=s->next;s->next=nullptr;auto a=f(h),b=f(r);
+ ListNode d(0),*t=&d;while(a&&b){auto&m=a->val<=b->val?a:b;t=t->next=m;m=m->next;}t->next=a?a:b;return d.next;}
+@Delete All Occurrences of a Key in DLL~n~Node* f(Node*h,int k){for(auto p=h;p;){auto q=p->next;if(p->val==k){
+ if(p->prev)p->prev->next=q;else h=q;if(q)q->prev=p->prev;delete p;}p=q;}return h;}
+@Remove Duplicates from Sorted DLL~n~Node* f(Node*h){for(auto p=h;p;p=p->next)while(p->next&&p->next->val==p->val){
+ auto q=p->next;p->next=q->next;if(q->next)q->next->prev=p;delete q;}return h;}
+@Minimum Bit Flips to Convert Number~O(1)~int f(int a,int b){return __builtin_popcount(a^b);}
+@Single Number I~n~int f(vector<int>&a){int x=0;for(int v:a)x^=v;return x;}
+@Single Number II~n, others appear thrice~int f(vector<int>&a){int o=0,t=0;for(int v:a){o=(o^v)&~t;t=(t^v)&~o;}return o;}
+@Single Number III~n~vector<int> f(vector<int>&a){unsigned x=0;for(int v:a)x^=v;unsigned b=x&-x;int p=0,q=0;
+ for(int v:a)if(v&b)p^=v;else q^=v;return {p,q};}
+@Divide Two Integers without Multiplication or Division~O(32)~int f(int a,int b){if(a==INT_MIN&&b==-1)return INT_MAX;
+ long x=labs((long)a),y=labs((long)b),q=0;for(int i=31;i>=0;i--)if((x>>i)>=y){x-=y<<i;q+=1L<<i;}return (a<0)^(b<0)?-q:q;}
+@XOR of Numbers in a Range~O(1), 0 <= l <= r~int up(int n){int r[]={n,1,n+1,0};return r[n%4];}
+int f(int l,int r){return up(r)^(l?up(l-1):0);}
+@Maximum Points from Cards~k~int f(vector<int>&a,int k){int s=accumulate(a.begin(),a.begin()+k,0),best=s,n=a.size();
+ for(int i=1;i<=k;i++){s+=a[n-i]-a[k-i];best=max(best,s);}return best;}
+@Max Consecutive Ones III~n~int f(vector<int>&a,int k){int l=0;for(int x:a){k-=!x;if(k<0)k+=!a[l++];}return a.size()-l;}
+@Fruit Into Baskets~n~int f(vector<int>&a){unordered_map<int,int>m;int l=0;for(int x:a){m[x]++;
+ if(m.size()>2){if(!--m[a[l]])m.erase(a[l]);l++;}}return a.size()-l;}
+@Longest Substring with At Most K Distinct Characters~n~int f(string s,int k){unordered_map<char,int>m;int l=0,best=0;
+ for(int r=0;r<s.size();r++){m[s[r]]++;while(m.size()>k){if(!--m[s[l]])m.erase(s[l]);l++;}best=max(best,r-l+1);}return best;}
+@Longest Repeating Character Replacement~n, uppercase letters~int f(string s,int k){int c[26]={},l=0,top=0;
+ for(int r=0;r<s.size();r++){top=max(top,++c[s[r]-'A']);if(r-l+1-top>k)c[s[l++]-'A']--;}return s.size()-l;}
+@Minimum Window Substring~n+m~string f(string s,string t){int c[256]={},need=t.size(),l=0,at=0,len=INT_MAX;
+ for(unsigned char x:t)c[x]++;for(int r=0;r<s.size();r++){if(c[(unsigned char)s[r]]-->0)need--;
+ while(!need){if(r-l+1<len){len=r-l+1;at=l;}if(++c[(unsigned char)s[l++]]>0)need++;}}return len==INT_MAX?"":s.substr(at,len);}
+@Substrings Containing All Three Characters~n, only a b c~int f(string s){int p[3]={-1,-1,-1},c=0;
+ for(int i=0;i<s.size();i++){p[s[i]-'a']=i;c+=1+min({p[0],p[1],p[2]});}return c;}
+@Binary Subarrays with Sum~n~int f(vector<int>&a,int g){unordered_map<int,int>m{{0,1}};int s=0,c=0;
+ for(int x:a){s+=x;if(m.count(s-g))c+=m[s-g];m[s]++;}return c;}
+@Count Nice Subarrays~n~int f(vector<int>&a,int k){vector<int>m(a.size()+1);m[0]=1;int s=0,c=0;
+ for(int x:a){s+=x&1;if(s>=k)c+=m[s-k];m[s]++;}return c;}
+@Stack and Queue using Linked List~O(1) per operation~// pop and top need a non-empty container
+struct Stack{ListNode*h=nullptr;void push(int v){h=new ListNode(v,h);}int top(){return h->val;}void pop(){auto p=h;h=h->next;delete p;}};
+struct Queue{ListNode*h=nullptr,*t=nullptr;void push(int v){auto n=new ListNode(v);if(h)t->next=n;else h=n;t=n;}
+ int front(){return h->val;}void pop(){auto p=h;h=h->next;delete p;}};
+@Next Greater Element II~n~vector<int> f(vector<int>&a){int n=a.size();vector<int>r(n,-1),s;
+ for(int i=0;i<2*n;i++){while(s.size()&&a[s.back()]<a[i%n]){r[s.back()]=a[i%n];s.pop_back();}if(i<n)s.push_back(i);}return r;}
+@Asteroid Collision~n~vector<int> f(vector<int>&a){vector<int>s;for(int x:a){bool live=true;
+ while(live&&x<0&&s.size()&&s.back()>0){live=s.back()<-x;if(s.back()<=-x)s.pop_back();}if(live)s.push_back(x);}return s;}
+@Sum of Subarray Minimums~n, mod 1e9+7~int f(vector<int>&a){int n=a.size();long r=0;vector<int>s;
+ for(int i=0;i<=n;i++){while(s.size()&&(i==n||a[s.back()]>=a[i])){int j=s.back();s.pop_back();int l=s.size()?s.back():-1;
+ r=(r+(long)a[j]*(j-l)%1000000007*(i-j))%1000000007;}s.push_back(i);}return (r+1000000007)%1000000007;}
+@Sum of Subarray Ranges~n², simple version~long long f(vector<int>&a){long long r=0;for(int i=0;i<a.size();i++){int lo=a[i],hi=a[i];
+ for(int j=i;j<a.size();j++){lo=min(lo,a[j]);hi=max(hi,a[j]);r+=(long long)hi-lo;}}return r;}
+@Remove K Digits~n~string f(string s,int k){string r;for(char c:s){while(k&&r.size()&&r.back()>c){r.pop_back();k--;}
+ if(r.size()||c!='0')r+=c;}while(k--&&r.size())r.pop_back();return r.empty()?"0":r;}
+@Maximal Rectangle~rows·cols~int f(vector<vector<char>>&g){if(g.empty())return 0;int w=g[0].size(),best=0;vector<int>h(w+1);
+ for(auto&row:g){vector<int>s;for(int j=0;j<=w;j++){if(j<w)h[j]=row[j]=='1'?h[j]+1:0;
+ while(s.size()&&h[s.back()]>=h[j]){int t=h[s.back()];s.pop_back();best=max(best,t*(j-(s.size()?s.back()+1:0)));}s.push_back(j);}}return best;}
+@Lemonade Change~n~bool f(vector<int>&b){int a=0,t=0;for(int x:b){if(x==5)a++;else if(x==10){a--;t++;}
+ else if(t){t--;a--;}else a-=3;if(a<0)return false;}return true;}
+@Jump Game I~n~bool f(vector<int>&a){int far=0;for(int i=0;i<a.size();i++){if(i>far)return false;far=max(far,i+a[i]);}return true;}
+@Shortest Job First~n log n, all arrive at 0, average waiting time~double f(vector<int>&a){sort(a.begin(),a.end());long t=0,w=0;
+ for(int x:a){w+=t;t+=x;}return a.empty()?0:(double)w/a.size();}
+@Non-overlapping Intervals~n log n, minimum removals~int f(vector<vector<int>>&v){sort(v.begin(),v.end(),[](auto&a,auto&b){return a[1]<b[1];});
+ int end=INT_MIN,c=0;for(auto&x:v)if(x[0]>=end)end=x[1];else c++;return c;}
+@Insert Interval~n, sorted non-overlapping input~vector<vector<int>> f(vector<vector<int>>&v,vector<int>x){vector<vector<int>>r;int i=0,n=v.size();
+ while(i<n&&v[i][1]<x[0])r.push_back(v[i++]);while(i<n&&v[i][0]<=x[1]){x={min(x[0],v[i][0]),max(x[1],v[i][1])};i++;}
+ r.push_back(x);while(i<n)r.push_back(v[i++]);return r;}
+@Valid Parenthesis String~n~bool f(string s){int lo=0,hi=0;for(char c:s){lo+=c=='('?1:-1;hi+=c==')'?-1:1;
+ if(hi<0)return false;lo=max(lo,0);}return lo==0;}
+@Candy~n~int f(vector<int>&a){vector<int>c(a.size(),1);for(int i=1;i<a.size();i++)if(a[i]>a[i-1])c[i]=c[i-1]+1;
+ for(int i=(int)a.size()-2;i>=0;i--)if(a[i]>a[i+1])c[i]=max(c[i],c[i+1]+1);return accumulate(c.begin(),c.end(),0);}
+@Balanced Binary Tree~n~int h(TreeNode*r){if(!r)return 0;int a=h(r->left),b=h(r->right);return a<0||b<0||abs(a-b)>1?-1:1+max(a,b);}
+bool f(TreeNode*r){return h(r)>=0;}
+@Maximum Path Sum in Binary Tree~n~int go(TreeNode*r,int&b){if(!r)return 0;int x=max(0,go(r->left,b)),y=max(0,go(r->right,b));b=max(b,x+y+r->val);return r->val+max(x,y);}
+int f(TreeNode*r){int b=INT_MIN;go(r,b);return b;}
+@Boundary Traversal~n~bool leaf(TreeNode*p){return !p->left&&!p->right;}
+void leaves(TreeNode*p,vector<int>&v){if(!p)return;if(leaf(p))v.push_back(p->val);leaves(p->left,v);leaves(p->right,v);}
+vector<int> f(TreeNode*r){if(!r)return {};if(leaf(r))return {r->val};vector<int>v{r->val},s;
+ for(auto p=r->left;p&&!leaf(p);p=p->left?p->left:p->right)v.push_back(p->val);leaves(r,v);
+ for(auto p=r->right;p&&!leaf(p);p=p->right?p->right:p->left)s.push_back(p->val);v.insert(v.end(),s.rbegin(),s.rend());return v;}
+@Maximum Width of Binary Tree~n~int f(TreeNode*r){if(!r)return 0;queue<pair<TreeNode*,unsigned long long>>q;q.push({r,0});unsigned long long best=0;
+ while(q.size()){int n=q.size();auto first=q.front().second,last=first;while(n--){auto [p,i]=q.front();q.pop();i-=first;last=i;
+ if(p->left)q.push({p->left,2*i});if(p->right)q.push({p->right,2*i+1});}best=max(best,last+1);}return best;}
+@All Nodes at Distance K~n~void link(TreeNode*p,unordered_map<TreeNode*,vector<TreeNode*>>&g){for(auto c:{p->left,p->right})if(c){g[p].push_back(c);g[c].push_back(p);link(c,g);}}
+vector<int> f(TreeNode*r,TreeNode*t,int k){unordered_map<TreeNode*,vector<TreeNode*>>g;link(r,g);vector<TreeNode*>q{t};unordered_set<TreeNode*>seen{t};
+ while(k--){vector<TreeNode*>nx;for(auto p:q)for(auto c:g[p])if(seen.insert(c).second)nx.push_back(c);q=nx;}vector<int>v;for(auto p:q)v.push_back(p->val);return v;}
+@Minimum Time to Burn Binary Tree~n~int best=0;pair<int,int> go(TreeNode*p,int s){ // {height, distance to start or -1}
+ if(!p)return {0,-1};auto [a,x]=go(p->left,s);auto [b,y]=go(p->right,s);int d=-1;
+ if(p->val==s){d=0;best=max(best,max(a,b));}else if(x>=0){d=x+1;best=max(best,d+b);}else if(y>=0){d=y+1;best=max(best,d+a);}return {1+max(a,b),d};}
+int f(TreeNode*r,int start){best=0;go(r,start);return best;}
+@Count Nodes in Complete Binary Tree~log² n~int f(TreeNode*r){if(!r)return 0;int a=0,b=0;for(auto p=r;p;p=p->left)a++;for(auto p=r;p;p=p->right)b++;
+ return a==b?(1<<a)-1:1+f(r->left)+f(r->right);}
+@Search in BST~h~TreeNode* f(TreeNode*r,int x){while(r&&r->val!=x)r=x<r->val?r->left:r->right;return r;}
+@Floor and Ceil in BST~h~pair<int,int> f(TreeNode*r,int x){int lo=-1,hi=-1;while(r){if(r->val==x)return {x,x};if(r->val<x){lo=r->val;r=r->right;}else{hi=r->val;r=r->left;}}return {lo,hi};}
+@Insert and Delete in BST~h~TreeNode* ins(TreeNode*r,int x){if(!r)return new TreeNode(x);if(x<r->val)r->left=ins(r->left,x);else r->right=ins(r->right,x);return r;}
+TreeNode* del(TreeNode*r,int x){if(!r)return r;if(x<r->val)r->left=del(r->left,x);else if(x>r->val)r->right=del(r->right,x);
+ else if(!r->left||!r->right){auto c=r->left?r->left:r->right;delete r;return c;}
+ else{auto s=r->right;while(s->left)s=s->left;r->val=s->val;r->right=del(r->right,s->val);}return r;}
+@Kth Smallest and Largest in BST~n~void in(TreeNode*p,vector<int>&v){if(!p)return;in(p->left,v);v.push_back(p->val);in(p->right,v);}
+pair<int,int> f(TreeNode*r,int k){vector<int>v;in(r,v);return {v[k-1],v[v.size()-k]};}
+@Inorder Successor and Predecessor in BST~h~pair<int,int> f(TreeNode*r,int x){int pre=-1,suc=-1;
+ for(auto p=r;p;)if(p->val<x){pre=p->val;p=p->right;}else p=p->left;for(auto p=r;p;)if(p->val>x){suc=p->val;p=p->left;}else p=p->right;return {pre,suc};}
+@Recover BST with Two Nodes Swapped~n~TreeNode*a=0,*b=0,*prv=0;void in(TreeNode*p){if(!p)return;in(p->left);if(prv&&prv->val>p->val){if(!a)a=prv;b=p;}prv=p;in(p->right);}
+void f(TreeNode*r){a=b=prv=0;in(r);if(a)swap(a->val,b->val);}
+@Heapify~log n, max heap~void f(vector<int>&a,int n,int i){while(2*i+1<n){int c=2*i+1;if(c+1<n&&a[c+1]>a[c])c++;if(a[i]>=a[c])break;swap(a[i],a[c]);i=c;}}
+@Build Heap~n~void f(vector<int>&a){make_heap(a.begin(),a.end()); /* by hand: sift down from n/2-1 to 0 */}
+@Implement Min and Max Heap~log n per operation~template<class C> struct Heap{vector<int>a;C before;
+ void push(int x){a.push_back(x);for(int i=a.size()-1;i&&before(a[i],a[(i-1)/2]);i=(i-1)/2)swap(a[i],a[(i-1)/2]);}
+ void pop(){a[0]=a.back();a.pop_back();for(int i=0,n=a.size();2*i+1<n;){int c=2*i+1;if(c+1<n&&before(a[c+1],a[c]))c++;if(!before(a[c],a[i]))break;swap(a[i],a[c]);i=c;}}
+ int top(){return a[0];}}; // Heap<less<int>> is min, Heap<greater<int>> is max
+@Check if Array Is a Min Heap~n~bool f(vector<int>&a){return is_heap(a.begin(),a.end(),greater<int>());}
+@Convert Min Heap to Max Heap~n~void f(vector<int>&a){make_heap(a.begin(),a.end());}
+@Heap Sort~n log n~void f(vector<int>&a){make_heap(a.begin(),a.end());sort_heap(a.begin(),a.end());}
+@Connected Components~V+E~int f(int n,vector<vector<int>>&edges){vector<int>p(n);iota(p.begin(),p.end(),0);
+ auto find=[&](int x){while(p[x]!=x)x=p[x]=p[p[x]];return x;};for(auto&e:edges){int a=find(e[0]),b=find(e[1]);if(a!=b){p[a]=b;n--;}}return n;}
+@Number of Provinces~n²~void dfs(vector<vector<int>>&g,vector<int>&s,int u){s[u]=1;for(int v=0;v<g.size();v++)if(g[u][v]&&!s[v])dfs(g,s,v);}
+int f(vector<vector<int>>&g){vector<int>s(g.size());int c=0;for(int i=0;i<g.size();i++)if(!s[i]){c++;dfs(g,s,i);}return c;}
+@Flood Fill~cells~void go(vector<vector<int>>&g,int i,int j,int o,int c){if(i<0||j<0||i>=g.size()||j>=g[0].size()||g[i][j]!=o)return;g[i][j]=c;
+ go(g,i+1,j,o,c);go(g,i-1,j,o,c);go(g,i,j+1,o,c);go(g,i,j-1,o,c);}
+void f(vector<vector<int>>&g,int r,int c,int color){if(g[r][c]!=color)go(g,r,c,g[r][c],color);}
+@Number of Enclaves~cells~void sink(vector<vector<int>>&g,int i,int j){if(i<0||j<0||i>=g.size()||j>=g[0].size()||!g[i][j])return;g[i][j]=0;
+ sink(g,i+1,j);sink(g,i-1,j);sink(g,i,j+1);sink(g,i,j-1);}
+int f(vector<vector<int>>g){int n=g.size(),m=g[0].size(),c=0;for(int i=0;i<n;i++)for(int j=0;j<m;j++)if(!i||!j||i==n-1||j==m-1)sink(g,i,j);
+ for(auto&r:g)for(int x:r)c+=x;return c;}
+@Distance of Nearest Cell Having One~cells, multi-source BFS~vector<vector<int>> f(vector<vector<int>>&g){int n=g.size(),m=g[0].size();vector<vector<int>>d(n,vector<int>(m,-1));
+ queue<pair<int,int>>q;for(int i=0;i<n;i++)for(int j=0;j<m;j++)if(g[i][j]){d[i][j]=0;q.push({i,j});}
+ int s[]={1,0,-1,0,1};while(q.size()){auto [i,j]=q.front();q.pop();for(int k=0;k<4;k++){int x=i+s[k],y=j+s[k+1];
+ if(x>=0&&y>=0&&x<n&&y<m&&d[x][y]<0){d[x][y]=d[i][j]+1;q.push({x,y});}}}return d;}
+@Surrounded Regions~cells~void mark(vector<vector<char>>&g,int i,int j){if(i<0||j<0||i>=g.size()||j>=g[0].size()||g[i][j]!='O')return;g[i][j]='#';
+ mark(g,i+1,j);mark(g,i-1,j);mark(g,i,j+1);mark(g,i,j-1);}
+void f(vector<vector<char>>&g){int n=g.size(),m=g[0].size();for(int i=0;i<n;i++)for(int j=0;j<m;j++)if(!i||!j||i==n-1||j==m-1)mark(g,i,j);
+ for(auto&r:g)for(char&c:r)c=c=='#'?'O':'X';}
+@Number of Distinct Islands~cells log cells~void go(vector<vector<int>>&g,int i,int j,int a,int b,vector<pair<int,int>>&s){if(i<0||j<0||i>=g.size()||j>=g[0].size()||!g[i][j])return;
+ g[i][j]=0;s.push_back({i-a,j-b});go(g,i+1,j,a,b,s);go(g,i-1,j,a,b,s);go(g,i,j+1,a,b,s);go(g,i,j-1,a,b,s);}
+int f(vector<vector<int>>g){set<vector<pair<int,int>>>all;for(int i=0;i<g.size();i++)for(int j=0;j<g[0].size();j++)if(g[i][j]){vector<pair<int,int>>s;go(g,i,j,i,j,s);all.insert(s);}return all.size();}
+@Find Eventual Safe States~V+E~bool ok(vector<vector<int>>&g,vector<int>&s,int u){if(s[u])return s[u]==2;s[u]=1;for(int v:g[u])if(!ok(g,s,v))return false;s[u]=2;return true;}
+vector<int> f(vector<vector<int>>&g){vector<int>s(g.size()),r;for(int i=0;i<g.size();i++)if(ok(g,s,i))r.push_back(i);return r;}
+@Course Schedule I~V+E~bool f(int n,vector<vector<int>>&p){vector<vector<int>>g(n);vector<int>d(n),q;for(auto&e:p){g[e[1]].push_back(e[0]);d[e[0]]++;}
+ for(int i=0;i<n;i++)if(!d[i])q.push_back(i);for(int i=0;i<q.size();i++)for(int v:g[q[i]])if(!--d[v])q.push_back(v);return q.size()==n;}
+@Course Schedule II~V+E~vector<int> f(int n,vector<vector<int>>&p){vector<vector<int>>g(n);vector<int>d(n),q;for(auto&e:p){g[e[1]].push_back(e[0]);d[e[0]]++;}
+ for(int i=0;i<n;i++)if(!d[i])q.push_back(i);for(int i=0;i<q.size();i++)for(int v:g[q[i]])if(!--d[v])q.push_back(v);if(q.size()<n)q.clear();return q;}
+@Alien Dictionary~total characters, lowercase, returns "" if invalid~string f(vector<string>&w){map<char,set<char>>g;map<char,int>d;for(auto&s:w)for(char c:s)d[c];
+ for(int i=1;i<w.size();i++){auto&a=w[i-1],&b=w[i];int j=0;while(j<a.size()&&j<b.size()&&a[j]==b[j])j++;
+ if(j<a.size()&&j<b.size()){if(g[a[j]].insert(b[j]).second)d[b[j]]++;}else if(a.size()>b.size())return "";}
+ string q;for(auto&[c,n]:d)if(!n)q+=c;for(int i=0;i<q.size();i++)for(char v:g[q[i]])if(!--d[v])q+=v;return q.size()==d.size()?q:"";}
+@Shortest Path in DAG~V+E, adj {to,weight}~void top(vector<vector<pair<int,int>>>&g,int u,vector<int>&s,vector<int>&o){s[u]=1;for(auto&[v,w]:g[u])if(!s[v])top(g,v,s,o);o.push_back(u);}
+vector<int> f(vector<vector<pair<int,int>>>&g,int src){int n=g.size();vector<int>s(n),o,d(n,INT_MAX);for(int i=0;i<n;i++)if(!s[i])top(g,i,s,o);d[src]=0;
+ for(int i=n-1;i>=0;i--){int u=o[i];if(d[u]<INT_MAX)for(auto&[v,w]:g[u])d[v]=min(d[v],d[u]+w);}return d;}
+@Shortest Path in Unit Weight Graph~V+E~vector<int> f(vector<vector<int>>&g,int s){vector<int>d(g.size(),-1),q{s};d[s]=0;
+ for(int i=0;i<q.size();i++)for(int v:g[q[i]])if(d[v]<0){d[v]=d[q[i]]+1;q.push_back(v);}return d;}
+@Word Ladder I~N·L·26~int f(string a,string b,vector<string>&w){unordered_set<string>s(w.begin(),w.end());queue<pair<string,int>>q;q.push({a,1});s.erase(a);
+ while(q.size()){auto [x,d]=q.front();q.pop();if(x==b)return d;for(int i=0;i<x.size();i++){string y=x;for(char c='a';c<='z';c++){y[i]=c;if(s.erase(y))q.push({y,d+1});}}}return 0;}
+@Word Ladder II~BFS plus output size~vector<vector<string>> f(string a,string b,vector<string>&w){unordered_set<string>s(w.begin(),w.end());s.erase(a);
+ unordered_map<string,vector<string>>par;unordered_set<string>cur{a};while(cur.size()&&!cur.count(b)){unordered_set<string>nx;
+ for(auto&x:cur)for(int i=0;i<x.size();i++){string y=x;for(char c='a';c<='z';c++){y[i]=c;if(s.count(y)){nx.insert(y);par[y].push_back(x);}}}
+ for(auto&y:nx)s.erase(y);cur=nx;}vector<vector<string>>r;if(!cur.count(b))return r;vector<string>path{b};
+ function<void(const string&)>go=[&](const string&x){if(x==a){r.emplace_back(path.rbegin(),path.rend());return;}for(auto&p:par[x]){path.push_back(p);go(p);path.pop_back();}};go(b);return r;}
+@Print Shortest Path~E log V, returns {} if unreachable~vector<int> f(vector<vector<pair<int,int>>>&g,int s,int t){vector<long>d(g.size(),LONG_MAX);vector<int>p(g.size(),-1);
+ priority_queue<pair<long,int>,vector<pair<long,int>>,greater<>>q;d[s]=0;q.push({0,s});while(q.size()){auto [x,u]=q.top();q.pop();if(x>d[u])continue;
+ for(auto&[v,w]:g[u])if(x+w<d[v]){d[v]=x+w;p[v]=u;q.push({d[v],v});}}vector<int>r;if(d[t]==LONG_MAX)return r;for(int u=t;u>=0;u=p[u])r.push_back(u);reverse(r.begin(),r.end());return r;}
+@Shortest Distance in Binary Maze~cells, 4 directions, 1 = open~int f(vector<vector<int>>g,pair<int,int>a,pair<int,int>b){if(!g[a.first][a.second])return -1;
+ queue<array<int,3>>q;q.push({a.first,a.second,0});g[a.first][a.second]=0;int s[]={1,0,-1,0,1};while(q.size()){auto [i,j,d]=q.front();q.pop();if(i==b.first&&j==b.second)return d;
+ for(int k=0;k<4;k++){int x=i+s[k],y=j+s[k+1];if(x>=0&&y>=0&&x<g.size()&&y<g[0].size()&&g[x][y]){g[x][y]=0;q.push({x,y,d+1});}}}return -1;}
+@Path with Minimum Effort~cells·log~int f(vector<vector<int>>&g){int n=g.size(),m=g[0].size(),s[]={1,0,-1,0,1};vector<vector<int>>d(n,vector<int>(m,INT_MAX));
+ priority_queue<array<int,3>,vector<array<int,3>>,greater<>>q;q.push({0,0,0});d[0][0]=0;while(q.size()){auto [e,i,j]=q.top();q.pop();if(i==n-1&&j==m-1)return e;
+ for(int k=0;k<4;k++){int x=i+s[k],y=j+s[k+1];if(x<0||y<0||x>=n||y>=m)continue;int v=max(e,abs(g[x][y]-g[i][j]));if(v<d[x][y]){d[x][y]=v;q.push({v,x,y});}}}return 0;}
+@Cheapest Flights within K Stops~K·E~int f(int n,vector<vector<int>>&e,int s,int t,int k){vector<int>d(n,1e9);d[s]=0;for(int i=0;i<=k;i++){auto nx=d;
+ for(auto&x:e)nx[x[1]]=min(nx[x[1]],d[x[0]]+x[2]);d=nx;}return d[t]>=1e9?-1:d[t];}
+@Minimum Multiplications to Reach End~mod·len, mod 100000~int f(vector<int>&a,int s,int e){const int M=100000;vector<int>d(M,-1),q{s};d[s]=0;
+ for(int i=0;i<q.size();i++){int u=q[i];if(u==e)return d[u];for(int x:a){int v=1LL*u*x%M;if(d[v]<0){d[v]=d[u]+1;q.push_back(v);}}}return -1;}
+@Number of Ways to Arrive at Destination~E log V~int f(int n,vector<vector<int>>&e){vector<vector<pair<int,int>>>g(n);for(auto&x:e){g[x[0]].push_back({x[1],x[2]});g[x[1]].push_back({x[0],x[2]});}
+ vector<long>d(n,LONG_MAX),w(n);priority_queue<pair<long,int>,vector<pair<long,int>>,greater<>>q;d[0]=0;w[0]=1;q.push({0,0});
+ while(q.size()){auto [x,u]=q.top();q.pop();if(x>d[u])continue;for(auto&[v,c]:g[u]){if(x+c<d[v]){d[v]=x+c;w[v]=w[u];q.push({d[v],v});}else if(x+c==d[v])w[v]=(w[v]+w[u])%1000000007;}}return w[n-1];}
+@City with Smallest Number of Neighbors~V³, Floyd-Warshall~int f(int n,vector<vector<int>>&e,int t){vector<vector<int>>d(n,vector<int>(n,1e9));for(int i=0;i<n;i++)d[i][i]=0;
+ for(auto&x:e)d[x[0]][x[1]]=d[x[1]][x[0]]=x[2];for(int k=0;k<n;k++)for(int i=0;i<n;i++)for(int j=0;j<n;j++)d[i][j]=min(d[i][j],d[i][k]+d[k][j]);
+ int best=-1,c=INT_MAX;for(int i=0;i<n;i++){int x=count_if(d[i].begin(),d[i].end(),[&](int v){return v<=t;});if(x<=c){c=x;best=i;}}return best;}
+@Disjoint Set~near O(1) per operation~struct DSU{vector<int>p,s;DSU(int n):p(n),s(n,1){iota(p.begin(),p.end(),0);}
+ int find(int x){return p[x]==x?x:p[x]=find(p[x]);}bool unite(int a,int b){a=find(a);b=find(b);if(a==b)return false;if(s[a]<s[b])swap(a,b);p[b]=a;s[a]+=s[b];return true;}};
+@Find MST Weight~E log E, Kruskal, edges {u,v,w}~int f(int n,vector<vector<int>>e){sort(e.begin(),e.end(),[](auto&a,auto&b){return a[2]<b[2];});vector<int>p(n);iota(p.begin(),p.end(),0);
+ auto find=[&](int x){while(p[x]!=x)x=p[x]=p[p[x]];return x;};int s=0;for(auto&x:e){int a=find(x[0]),b=find(x[1]);if(a!=b){p[a]=b;s+=x[2];}}return s;}
+@Operations to Make Network Connected~V+E~int f(int n,vector<vector<int>>&e){if(e.size()<n-1)return -1;vector<int>p(n);iota(p.begin(),p.end(),0);
+ auto find=[&](int x){while(p[x]!=x)x=p[x]=p[p[x]];return x;};for(auto&x:e){int a=find(x[0]),b=find(x[1]);if(a!=b){p[a]=b;n--;}}return n-1;}
+@Accounts Merge~N log N~vector<vector<string>> f(vector<vector<string>>&a){vector<int>p(a.size());iota(p.begin(),p.end(),0);auto find=[&](int x){while(p[x]!=x)x=p[x]=p[p[x]];return x;};
+ map<string,int>own;for(int i=0;i<a.size();i++)for(int j=1;j<a[i].size();j++){auto [it,fresh]=own.emplace(a[i][j],i);if(!fresh)p[find(i)]=find(it->second);}
+ map<int,vector<string>>g;for(auto&[mail,i]:own)g[find(i)].push_back(mail);vector<vector<string>>r;for(auto&[i,v]:g){v.insert(v.begin(),a[i][0]);r.push_back(v);}return r;}
+@Number of Islands II~queries, near linear~vector<int> f(int n,int m,vector<pair<int,int>>&q){vector<int>p(n*m,-1),r;int c=0,s[]={1,0,-1,0,1};
+ auto find=[&](int x){while(p[x]!=x)x=p[x]=p[p[x]];return x;};for(auto&[i,j]:q){int u=i*m+j;if(p[u]<0){p[u]=u;c++;for(int k=0;k<4;k++){int x=i+s[k],y=j+s[k+1];
+ if(x<0||y<0||x>=n||y>=m||p[x*m+y]<0)continue;int a=find(x*m+y),b=find(u);if(a!=b){p[a]=b;c--;}}}r.push_back(c);}return r;}
+@Making a Large Island~n², square grid~int s[5]={1,0,-1,0,1};int fill(vector<vector<int>>&g,int i,int j,int id){if(i<0||j<0||i>=g.size()||j>=g.size()||g[i][j]!=1)return 0;
+ g[i][j]=id;int c=1;for(int k=0;k<4;k++)c+=fill(g,i+s[k],j+s[k+1],id);return c;}
+int f(vector<vector<int>>g){int n=g.size(),best=0;vector<int>sz{0,0};for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(g[i][j]==1){sz.push_back(fill(g,i,j,sz.size()));best=max(best,sz.back());}
+ for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(!g[i][j]){set<int>ids;for(int k=0;k<4;k++){int x=i+s[k],y=j+s[k+1];if(x>=0&&y>=0&&x<n&&y<n)ids.insert(g[x][y]);}
+ int t=1;for(int d:ids)t+=sz[d];best=max(best,t);}return best;}
+@Most Stones Removed~n near linear~int f(vector<vector<int>>&a){unordered_map<int,int>p;int c=0;auto find=[&](int x){if(!p.count(x)){p[x]=x;c++;}while(p[x]!=x)x=p[x]=p[p[x]];return x;};
+ for(auto&s:a){int x=find(s[0]),y=find(~s[1]);if(x!=y){p[x]=y;c--;}}return a.size()-c;}
+@Bridges in Graph~V+E, simple graph~void go(vector<vector<int>>&g,int u,int par,int&t,vector<int>&in,vector<int>&low,vector<vector<int>>&r){in[u]=low[u]=++t;
+ for(int v:g[u]){if(v==par)continue;if(!in[v]){go(g,v,u,t,in,low,r);low[u]=min(low[u],low[v]);if(low[v]>in[u])r.push_back({u,v});}else low[u]=min(low[u],in[v]);}}
+vector<vector<int>> f(vector<vector<int>>&g){int t=0;vector<int>in(g.size()),low(g.size());vector<vector<int>>r;for(int i=0;i<g.size();i++)if(!in[i])go(g,i,-1,t,in,low,r);return r;}
+@Articulation Points~V+E~void go(vector<vector<int>>&g,int u,int par,int&t,vector<int>&in,vector<int>&low,set<int>&r){in[u]=low[u]=++t;int kids=0;
+ for(int v:g[u]){if(v==par)continue;if(!in[v]){kids++;go(g,v,u,t,in,low,r);low[u]=min(low[u],low[v]);if(par>=0&&low[v]>=in[u])r.insert(u);}else low[u]=min(low[u],in[v]);}if(par<0&&kids>1)r.insert(u);}
+set<int> f(vector<vector<int>>&g){int t=0;vector<int>in(g.size()),low(g.size());set<int>r;for(int i=0;i<g.size();i++)if(!in[i])go(g,i,-1,t,in,low,r);return r;}
+@Climbing Stairs~n~int f(int n){int a=1,b=1;while(--n>0){int c=a+b;a=b;b=c;}return b;}
+@Frog Jump~n~int f(vector<int>&h){int a=0,b=0;for(int i=1;i<h.size();i++){int c=b+abs(h[i]-h[i-1]);if(i>1)c=min(c,a+abs(h[i]-h[i-2]));a=b;b=c;}return b;}
+@Frog Jump with K Distances~n·k~int f(vector<int>&h,int k){vector<int>d(h.size(),INT_MAX);d[0]=0;for(int i=1;i<h.size();i++)for(int j=max(0,i-k);j<i;j++)d[i]=min(d[i],d[j]+abs(h[i]-h[j]));return d.back();}
+@Maximum Sum of Non-adjacent Elements~n, non-negative values~int f(vector<int>&a){int x=0,y=0;for(int v:a){int z=max(y,x+v);x=y;y=z;}return y;}
+@House Robber~n, circular street~int go(vector<int>&a,int l,int r){int x=0,y=0;for(int i=l;i<r;i++){int z=max(y,x+a[i]);x=y;y=z;}return y;}
+int f(vector<int>&a){int n=a.size();return n==1?a[0]:max(go(a,0,n-1),go(a,1,n));}
+@Ninja's Training~n, 3 activities~int f(vector<vector<int>>&p){array<int,3>d{};for(auto&r:p){auto e=d;for(int i=0;i<3;i++)d[i]=r[i]+max(e[(i+1)%3],e[(i+2)%3]);}return max({d[0],d[1],d[2]});}
+@Unique Paths II~rows·cols~int f(vector<vector<int>>&g){vector<long>d(g[0].size());d[0]=1;for(auto&r:g)for(int j=0;j<r.size();j++){if(r[j])d[j]=0;else if(j)d[j]+=d[j-1];}return d.back();}
+@Minimum Falling Path Sum~rows·cols~int f(vector<vector<int>>g){int m=g[0].size();for(int i=1;i<g.size();i++)for(int j=0;j<m;j++){int b=g[i-1][j];if(j)b=min(b,g[i-1][j-1]);if(j+1<m)b=min(b,g[i-1][j+1]);g[i][j]+=b;}
+ return *min_element(g.back().begin(),g.back().end());}
+@Triangle~n²~int f(vector<vector<int>>&t){auto d=t.back();for(int i=(int)t.size()-2;i>=0;i--)for(int j=0;j<=i;j++)d[j]=t[i][j]+min(d[j],d[j+1]);return d[0];}
+@Cherry Pickup II~rows·cols²·9~int f(vector<vector<int>>&g){int m=g[0].size();vector<vector<int>>d(m,vector<int>(m));for(int i=(int)g.size()-1;i>=0;i--){auto nx=d;
+ for(int a=0;a<m;a++)for(int b=0;b<m;b++){int best=0;for(int x=max(0,a-1);x<=min(m-1,a+1);x++)for(int y=max(0,b-1);y<=min(m-1,b+1);y++)best=max(best,d[x][y]);
+ nx[a][b]=best+g[i][a]+(a!=b?g[i][b]:0);}d=nx;}return d[0][m-1];}
+@Buy and Sell Stock II~n~int f(vector<int>&p){int r=0;for(int i=1;i<p.size();i++)r+=max(0,p[i]-p[i-1]);return r;}
+@Buy and Sell Stock III~n~int f(vector<int>&p){int b1=INT_MIN,s1=0,b2=INT_MIN,s2=0;for(int x:p){b1=max(b1,-x);s1=max(s1,b1+x);b2=max(b2,s1-x);s2=max(s2,b2+x);}return s2;}
+@Buy and Sell Stock IV~n·k~int f(int k,vector<int>&p){vector<int>b(k+1,-1e9),s(k+1);for(int x:p)for(int i=1;i<=k;i++){b[i]=max(b[i],s[i-1]-x);s[i]=max(s[i],b[i]+x);}return s[k];}
+@Buy and Sell Stock with Transaction Fee~n~int f(vector<int>&p,int fee){int cash=0,hold=-1e9;for(int x:p){hold=max(hold,cash-x);cash=max(cash,hold+x-fee);}return cash;}
+@Count Subsets with Sum K~n·k, non-negative values~long long f(vector<int>&a,int k){vector<long long>d(k+1);d[0]=1;for(int x:a)for(int s=k;s>=x;s--)d[s]+=d[s-x];return d[k];}
+@Count Partitions with Given Difference~n·sum, non-negative values~long long f(vector<int>&a,int diff){int t=accumulate(a.begin(),a.end(),0)-diff;if(t<0||t%2)return 0;t/=2;
+ vector<long long>d(t+1);d[0]=1;for(int x:a)for(int s=t;s>=x;s--)d[s]+=d[s-x];return d[t];}
+@Target Sum~n·sum, non-negative values~int f(vector<int>&a,int target){int t=accumulate(a.begin(),a.end(),0)-target;if(t<0||t%2)return 0;t/=2;
+ vector<int>d(t+1);d[0]=1;for(int x:a)for(int s=t;s>=x;s--)d[s]+=d[s-x];return d[t];}
+@Unbounded Knapsack~n·W~int f(vector<int>&wt,vector<int>&val,int W){vector<int>d(W+1);for(int i=0;i<wt.size();i++)for(int w=wt[i];w<=W;w++)d[w]=max(d[w],d[w-wt[i]]+val[i]);return d[W];}
+@Print Longest Increasing Subsequence~n²~vector<int> f(vector<int>&a){int n=a.size(),end=0;vector<int>d(n,1),p(n,-1),r;if(!n)return r;
+ for(int i=0;i<n;i++){for(int j=0;j<i;j++)if(a[j]<a[i]&&d[j]+1>d[i]){d[i]=d[j]+1;p[i]=j;}if(d[i]>d[end])end=i;}
+ for(int i=end;i>=0;i=p[i])r.push_back(a[i]);reverse(r.begin(),r.end());return r;}
+@Largest Divisible Subset~n², distinct positives~vector<int> f(vector<int>a){sort(a.begin(),a.end());int n=a.size(),end=0;vector<int>d(n,1),p(n,-1),r;if(!n)return r;
+ for(int i=0;i<n;i++){for(int j=0;j<i;j++)if(a[i]%a[j]==0&&d[j]+1>d[i]){d[i]=d[j]+1;p[i]=j;}if(d[i]>d[end])end=i;}for(int i=end;i>=0;i=p[i])r.push_back(a[i]);return r;}
+@Longest String Chain~n·L²~int f(vector<string>w){sort(w.begin(),w.end(),[](auto&a,auto&b){return a.size()<b.size();});unordered_map<string,int>d;int best=0;
+ for(auto&s:w){int v=1;for(int i=0;i<s.size();i++){string t=s;t.erase(i,1);if(d.count(t))v=max(v,d[t]+1);}d[s]=v;best=max(best,v);}return best;}
+@Longest Bitonic Subsequence~n², allows one-sided~int f(vector<int>&a){int n=a.size(),best=0;vector<int>l(n,1),r(n,1);for(int i=0;i<n;i++)for(int j=0;j<i;j++)if(a[j]<a[i])l[i]=max(l[i],l[j]+1);
+ for(int i=n-1;i>=0;i--){for(int j=i+1;j<n;j++)if(a[j]<a[i])r[i]=max(r[i],r[j]+1);best=max(best,l[i]+r[i]-1);}return best;}
+@Number of Longest Increasing Subsequences~n²~int f(vector<int>&a){int n=a.size(),best=0,res=0;vector<int>d(n,1),c(n,1);for(int i=0;i<n;i++){for(int j=0;j<i;j++)if(a[j]<a[i]){
+ if(d[j]+1>d[i]){d[i]=d[j]+1;c[i]=c[j];}else if(d[j]+1==d[i])c[i]+=c[j];}if(d[i]>best){best=d[i];res=c[i];}else if(d[i]==best)res+=c[i];}return res;}
+@Longest Common Substring~n·m~int f(string a,string b){vector<int>d(b.size()+1);int best=0;for(char x:a)for(int j=b.size();j>0;j--){d[j]=x==b[j-1]?d[j-1]+1:0;best=max(best,d[j]);}return best;}
+@Longest Palindromic Subsequence~n²~int f(string s){int n=s.size();string t(s.rbegin(),s.rend());vector<vector<int>>d(n+1,vector<int>(n+1));
+ for(int i=1;i<=n;i++)for(int j=1;j<=n;j++)d[i][j]=s[i-1]==t[j-1]?d[i-1][j-1]+1:max(d[i-1][j],d[i][j-1]);return d[n][n];}
+@Minimum Insertions to Make String Palindrome~n²~int f(string s){int n=s.size();string t(s.rbegin(),s.rend());vector<vector<int>>d(n+1,vector<int>(n+1));
+ for(int i=1;i<=n;i++)for(int j=1;j<=n;j++)d[i][j]=s[i-1]==t[j-1]?d[i-1][j-1]+1:max(d[i-1][j],d[i][j-1]);return n-d[n][n];}
+@Minimum Insertions and Deletions to Convert A to B~n·m, returns total operations~int f(string a,string b){int n=a.size(),m=b.size();vector<vector<int>>d(n+1,vector<int>(m+1));
+ for(int i=1;i<=n;i++)for(int j=1;j<=m;j++)d[i][j]=a[i-1]==b[j-1]?d[i-1][j-1]+1:max(d[i-1][j],d[i][j-1]);return n+m-2*d[n][m];}
+@Shortest Common Supersequence~n·m~string f(string a,string b){int i=a.size(),j=b.size();vector<vector<int>>d(i+1,vector<int>(j+1));
+ for(int x=1;x<=i;x++)for(int y=1;y<=j;y++)d[x][y]=a[x-1]==b[y-1]?d[x-1][y-1]+1:max(d[x-1][y],d[x][y-1]);string r;
+ while(i&&j){if(a[i-1]==b[j-1]){r+=a[--i];j--;}else if(d[i-1][j]>d[i][j-1])r+=a[--i];else r+=b[--j];}while(i)r+=a[--i];while(j)r+=b[--j];reverse(r.begin(),r.end());return r;}
+@Distinct Subsequences~n·m~int f(string s,string t){vector<unsigned>d(t.size()+1);d[0]=1;for(char c:s)for(int j=t.size();j>0;j--)if(c==t[j-1])d[j]+=d[j-1];return d.back();}
+@Wildcard Matching~n·m~bool f(string s,string p){int i=0,j=0,star=-1,mark=0;while(i<s.size()){if(j<p.size()&&(p[j]=='?'||p[j]==s[i])){i++;j++;}
+ else if(j<p.size()&&p[j]=='*'){star=j++;mark=i;}else if(star>=0){j=star+1;i=++mark;}else return false;}while(j<p.size()&&p[j]=='*')j++;return j==p.size();}
+@Burst Balloons~n³~int f(vector<int>a){a.insert(a.begin(),1);a.push_back(1);int n=a.size();vector<vector<int>>d(n,vector<int>(n));
+ for(int len=2;len<n;len++)for(int l=0;l+len<n;l++){int r=l+len;for(int k=l+1;k<r;k++)d[l][r]=max(d[l][r],d[l][k]+d[k][r]+a[l]*a[k]*a[r]);}return d[0][n-1];}
+@Palindrome Partitioning II~n²~int f(string s){int n=s.size();vector<int>cut(n+1,n);cut[0]=-1;vector<vector<bool>>p(n,vector<bool>(n));
+ for(int r=0;r<n;r++)for(int l=0;l<=r;l++)if(s[l]==s[r]&&(r-l<2||p[l+1][r-1])){p[l][r]=1;cut[r+1]=min(cut[r+1],cut[l]+1);}return cut[n];}
+@Longest Word with All Prefixes~total length, plus sort~string f(vector<string>w){sort(w.begin(),w.end());unordered_set<string>ok{""};string best;
+ for(auto&s:w)if(s.size()&&ok.count(s.substr(0,s.size()-1))){ok.insert(s);if(s.size()>best.size())best=s;}return best;}
+@Number of Distinct Substrings~n², trie, counts non-empty~int f(string s){vector<map<char,int>>t(1);for(int i=0;i<s.size();i++){int u=0;for(int j=i;j<s.size();j++){
+ if(!t[u].count(s[j])){t[u][s[j]]=t.size();t.push_back({});}u=t[u][s[j]];}}return t.size()-1;}
+@Reverse Every Word in a String~n, reverses word order~string f(string s){stringstream in(s);string w,r;while(in>>w)r=r.empty()?w:w+" "+r;return r;}
+@Minimum Bracket Reversals to Balance~n~int f(string s){if(s.size()%2)return -1;int open=0,close=0;for(char c:s)if(c=='{'||c=='(')open++;else if(open)open--;else close++;return (open+1)/2+(close+1)/2;}
+@Count and Say~total output length~string f(int n){string s="1";while(--n){string t;for(int i=0,j=0;i<s.size();i=j){while(j<s.size()&&s[j]==s[i])j++;t+=to_string(j-i)+s[i];}s=t;}return s;}
+@Shortest Palindrome~n, KMP~string f(string s){string r(s.rbegin(),s.rend()),t=s+"#"+r;vector<int>p(t.size());for(int i=1;i<t.size();i++){int k=p[i-1];while(k&&t[i]!=t[k])k=p[k-1];p[i]=k+(t[i]==t[k]);}
+ return r.substr(0,s.size()-p.back())+s;}
+@Longest Happy Prefix~n, KMP~string f(string s){if(s.empty())return s;vector<int>p(s.size());for(int i=1;i<s.size();i++){int k=p[i-1];while(k&&s[i]!=s[k])k=p[k-1];p[i]=k+(s[i]==s[k]);}return s.substr(0,p.back());}
+@Print All Primes up to N~n log log n~vector<int> f(int n){vector<bool>comp(n+1);vector<int>r;for(int i=2;i<=n;i++)if(!comp[i]){r.push_back(i);for(long long j=1LL*i*i;j<=n;j+=i)comp[j]=1;}return r;}
+@Prime Factorisation~√n~vector<int> f(int n){vector<int>r;for(int i=2;i<=n/i;i++)while(n%i==0){r.push_back(i);n/=i;}if(n>1)r.push_back(n);return r;}
+@Count Primes in Range L to R~R log log R, 0 <= L <= R~int f(int L,int R){vector<bool>comp(R+1);int c=0;for(int i=2;i<=R;i++)if(!comp[i]){if(i>=L)c++;for(long long j=1LL*i*i;j<=R;j+=i)comp[j]=1;}return c;}`.split(/^@/m).filter(Boolean).forEach(b => {
+      const [title, time, ...code] = b.trim().split('~');
+      const t = SPRINTS_DATA.flatMap(s => s.days).flatMap(d => d.tasks).find(t => t.id[0] === 'x' && t.title === title);
+      if (!t) return;
+      t.striverKey = t.id;
+      STRIVER_SOLUTIONS_DB[t.id] = { own: true, category: 'Extra practice', striverTitle: title,
+        brute: '', better: '', optimal: 'Time: ' + time, complexity: 'Time: ' + time, cpp: code.join('~') };
+    });
+
+    String.raw`@Parking Lot~Classes: ParkingLot, Floor, Spot(type, vehicle), Vehicle, Ticket, Gate
+Patterns: Strategy for pricing and spot allocation
+Flow: enter -> find and lock spot -> ticket; exit -> fee -> pay -> free spot
+Watch: two gates claiming one spot
+@Logging Framework~Classes: Logger, LogMessage, Level, Appender(console, file, db), Formatter
+Patterns: Chain or level filter, Strategy for appenders
+Flow: log -> filter level -> format -> append
+Watch: thread safety, async queue, what to drop when full
+@Traffic Signal System~Classes: Intersection, Signal, Road, Phase, Controller
+Patterns: State (red, yellow, green), Strategy for timing
+Flow: controller runs phases on timers
+Watch: never two conflicting greens; emergency override
+@Vending Machine~Classes: Machine, Inventory, Product, Slot, Payment
+Patterns: State (idle, has money, dispensing), Strategy for payment
+Flow: select -> pay -> dispense -> change
+Watch: no stock, no change, cancel and refund
+@Task Management System~Classes: User, Project, Task(status, priority, assignee), Comment
+Patterns: Observer for notifications, State for task status
+Flow: create -> assign -> transition -> notify
+Watch: invalid transitions, concurrent edits (version field)
+@PubSub System~Classes: Broker, Topic, Publisher, Subscriber, Message
+Patterns: Observer, one queue per subscriber
+Flow: publish -> append to topic -> deliver -> acknowledge
+Watch: ordering, retries, duplicates, slow consumers
+@ATM Machine~Classes: ATM, Card, Account, BankService, CashDispenser, Transaction
+Patterns: State for session, Chain of Responsibility for notes
+Flow: card -> PIN -> choose -> debit -> dispense
+Watch: dispense failure needs a reversal
+@Hotel Management System~Classes: Hotel, Room, RoomType, Guest, Booking, Payment
+Patterns: Strategy for pricing, State for booking
+Flow: search dates -> hold -> pay -> confirm -> check in and out
+Watch: overlapping bookings, expiring holds
+@Elevator System~Classes: Building, Elevator, Request, Dispatcher, Door
+Patterns: Strategy for dispatch (SCAN or LOOK), State for car
+Flow: call -> pick car -> add stop -> move -> open
+Watch: capacity, starvation, out of service
+@Digital Wallet~Classes: User, Wallet, Transaction, Ledger, PaymentMethod
+Patterns: Strategy for payment method
+Flow: request with idempotency key -> debit and credit atomically
+Watch: store money as integers; lock accounts in a fixed order
+@Ride Booking App~Classes: Rider, Driver, Trip, Location, Matcher, Fare
+Patterns: Strategy for matching and fares, State for trip, Observer
+Flow: request -> match -> accept -> ride -> pay
+Watch: one driver offered two trips; cancellations
+@Music Streaming Platform~Classes: User, Song, Artist, Album, Playlist, Player, Subscription
+Patterns: State for player, Strategy for recommendations
+Flow: search -> select -> queue -> stream
+Watch: access by plan, shuffle and repeat
+@Big Countries~SELECT name, population, area FROM World
+WHERE area >= 3000000 OR population >= 25000000;
+@Profitable Customers in 2021~SELECT customer_id FROM Customers
+WHERE year = 2021 AND revenue > 0;
+@Employees Earning More Than Their Manager~SELECT e.name AS Employee FROM Employee e
+JOIN Employee m ON e.managerId = m.id
+WHERE e.salary > m.salary;
+@Swap Consecutive Seats~SELECT CASE
+  WHEN id % 2 = 0 THEN id - 1
+  WHEN id = (SELECT MAX(id) FROM Seat) THEN id
+  ELSE id + 1 END AS id, student
+FROM Seat ORDER BY id;
+@Find Quiet Students in All Exams~WITH r AS (
+  SELECT student_id,
+    RANK() OVER (PARTITION BY exam_id ORDER BY score) lo,
+    RANK() OVER (PARTITION BY exam_id ORDER BY score DESC) hi
+  FROM Exam)
+SELECT s.student_id, s.student_name FROM Student s
+JOIN r ON r.student_id = s.student_id
+GROUP BY s.student_id, s.student_name
+HAVING SUM(lo = 1 OR hi = 1) = 0
+ORDER BY s.student_id;`.split(/^@/m).filter(Boolean).forEach(b => {
+      const i = b.indexOf('~'), title = b.slice(0, i), text = b.slice(i + 1).trim();
+      const t = SPRINTS_DATA.flatMap(s => s.days).flatMap(d => d.tasks).find(t => t.id[0] === 'x' && t.title === title);
+      if (!t) return;
+      if (t.type === 'LLD' && DESIGN_GUIDES_DB[t.id]) {
+        t.designKey = t.id;
+        t.mins = 90;
+        return;
+      }
+      const sql = t.type === 'SQL', note = sql ? 'SQL query' : 'Design outline';
+      t.striverKey = t.id;
+      STRIVER_SOLUTIONS_DB[t.id] = { own: true, kind: sql ? 'SQL' : 'LLD', heading: note, category: 'Extra practice',
+        striverTitle: title, brute: '', better: '', optimal: note, complexity: note, cpp: text };
+    });
+
 
 
     // Merge sort and quick sort warmup
@@ -4854,9 +4856,7 @@ Count Primes in Range L to R|Trial divide each number|Segmented sieve, best for 
       const combined = blocks.length === 1
         ? blocks[0].textContent
         : blocks.map((b, i) => `// === ${i + 1}. ${b.getAttribute('data-title') || 'Solution'} ===
-${b.textContent}`).join('
-
-');
+${b.textContent}`).join('\n\n');
       copyTextFallback(combined);
       showToast(blocks.length > 1 ? `All ${blocks.length} solutions copied!` : 'Code copied to clipboard!');
     }
